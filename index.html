@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>VR 3D Puzzle — Participant Preference Interview</title>
+  <meta name="description" content="Interactive visual Participant Preference Interview for personalized VR 3D puzzles (TAMU Creative Care / Game Lab)." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;500;600;700&family=Caprasimo&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233A2416'/%3E%3Ccircle cx='32' cy='32' r='18' fill='%23F2B13A'/%3E%3Cpath d='M25 33l5 5 11-12' fill='none' stroke='%233A2416' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body data-text-scale="normal">
+  <div id="app" class="app-shell">
+    <!-- Top Header Bar (shown during co-viewed interview & showdown) -->
+    <header id="topbar" class="topbar" hidden>
+      <div class="topbar-left">
+        <span id="section-pill" class="section-pill">Section 1 of 5</span>
+        <span id="progress-label" class="progress-label">Question 1 of 18</span>
+      </div>
+      <div class="topbar-right">
+        <button id="btn-text-size" class="icon-btn" type="button" aria-label="Change text size" title="Make text larger">
+          <span class="btn-glyph">A+</span>
+        </button>
+        <button id="btn-sound" class="icon-btn" type="button" aria-label="Toggle sound effects" title="Turn sound on or off">
+          <span id="sound-icon" class="btn-glyph" aria-hidden="true">🔊</span>
+          <span id="sound-label" class="btn-label-sm">Sound</span>
+        </button>
+        <button id="btn-break" class="icon-btn icon-btn-break" type="button" title="Take a break anytime">
+          <span class="btn-glyph" aria-hidden="true">☕</span>
+          <span class="btn-label-sm">Break</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Thin Warm Progress Track -->
+    <div id="progress-track" class="progress-track" hidden>
+      <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+    </div>
+
+    <!-- Main Interactive Stage -->
+    <main id="stage" class="stage" tabindex="-1" aria-live="polite"></main>
+
+    <!-- Bottom Elder Navigation Footer (shown during Q1-Q18 / Section B) -->
+    <footer id="footbar" class="footbar" hidden>
+      <div class="footbar-inner">
+        <button id="btn-back" class="nav-btn nav-btn-secondary" type="button">← Back</button>
+        <div id="foot-center" class="foot-center"></div>
+        <div class="footbar-actions">
+          <button id="btn-skip" class="nav-btn nav-btn-ghost" type="button">Skip</button>
+          <button id="btn-next" class="nav-btn nav-btn-primary" type="button">Next →</button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Quiet Interviewer Floating Tab & Collapsible Drawer (stays out of elder's way) -->
+    <button id="btn-interviewer-toggle" class="interviewer-tab" type="button" hidden aria-expanded="false" aria-controls="interviewer-drawer">
+      <span aria-hidden="true">📋</span> Interviewer
+    </button>
+
+    <aside id="interviewer-drawer" class="interviewer-drawer" hidden aria-label="Interviewer probes and notes">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-eyebrow">Interviewer Tools</div>
+          <div id="drawer-q-title" class="drawer-title">Question 1</div>
+        </div>
+        <button id="btn-drawer-close" class="drawer-close" type="button" aria-label="Close interviewer drawer">✕</button>
+      </div>
+      <div class="drawer-body">
+        <div class="drawer-block">
+          <div class="drawer-label">Original Protocol Probe (Appendix A1)</div>
+          <p id="drawer-probe" class="drawer-probe-text"></p>
+        </div>
+
+        <div class="drawer-block">
+          <label class="drawer-label" for="drawer-notes">Interviewer Notes (color, details, who made it, exact brand/team)</label>
+          <textarea id="drawer-notes" class="drawer-textarea" rows="3" placeholder="Type written notes here (no audio/video recording)..."></textarea>
+        </div>
+
+        <div class="drawer-block">
+          <label class="drawer-label" for="drawer-custom-input">Add Custom Item Directly to Shortlist</label>
+          <div class="drawer-custom-row">
+            <input id="drawer-custom-input" class="drawer-input" type="text" placeholder="e.g., 1967 Ford Mustang, Texas A&amp;M Reveille..." />
+            <button id="btn-drawer-add-custom" class="drawer-add-btn" type="button">Add</button>
+          </div>
+          <div id="drawer-custom-list" class="drawer-chip-list"></div>
+        </div>
+
+        <div class="drawer-block">
+          <div class="drawer-label">3D Model Source Check (Current Picks)</div>
+          <div id="drawer-sources" class="drawer-sources"></div>
+        </div>
+
+        <div class="drawer-block">
+          <div class="drawer-label">Jump to Question</div>
+          <div id="drawer-jump-grid" class="drawer-jump-grid"></div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Custom "Something Else" Friendly Modal -->
+    <div id="custom-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
+      <div class="modal-card">
+        <h2 id="custom-modal-title" class="modal-title">Tell us what you like</h2>
+        <p id="custom-modal-sub" class="modal-sub">Type a word or two — the interviewer can type it for you.</p>
+        <input id="custom-modal-input" class="modal-input" type="text" placeholder="Type your favorite here..." autocomplete="off" />
+        <div class="modal-actions">
+          <button id="btn-custom-cancel" class="nav-btn nav-btn-secondary" type="button">Cancel</button>
+          <button id="btn-custom-save" class="nav-btn nav-btn-primary" type="button">Add This Choice</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Take a Break Calming Overlay -->
+    <div id="break-modal" class="overlay overlay-warm" hidden role="dialog" aria-modal="true" aria-labelledby="break-modal-title">
+      <div class="modal-card modal-card-center">
+        <div class="break-icon" aria-hidden="true">☕</div>
+        <h2 id="break-modal-title" class="modal-title">Taking a short break</h2>
+        <p class="modal-sub">Take all the time you need. Your answers are safely saved right where we left off.</p>
+        <button id="btn-break-resume" class="nav-btn nav-btn-primary nav-btn-lg" type="button">Ready to Continue →</button>
+      </div>
+    </div>
+
+    <!-- Subtle Live Sync Toast -->
+    <div id="toast" class="toast" hidden role="status"></div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
