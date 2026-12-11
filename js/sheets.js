@@ -11,8 +11,8 @@
 export const SCHEMA_VERSION = 1;
 export const APP_VERSION = "1.0.0";
 
-// Paste your deployed Google Apps Script Web App URL here after following docs/apps-script-setup.md
-export const DEFAULT_ENDPOINT = "";
+// Deployed Google Apps Script Web App URL (bound to study Google Sheet)
+export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxOqYIIAjsxo5xQuF6dczUr1LJqKq3Z8sM7Vl4i-IPiBXQnH7pGBRlkuZ0Xq8iC8o1DnQ/exec";
 
 const ENDPOINT_STORAGE_KEY = "vr_puzzle_interview_endpoint_v1";
 const QUEUE_STORAGE_KEY = "vr_puzzle_interview_queue_v1";
