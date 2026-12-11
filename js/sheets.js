@@ -9,7 +9,7 @@
  */
 
 export const SCHEMA_VERSION = 1;
-export const APP_VERSION = "1.0.0";
+export const APP_VERSION = "1.1.0";
 
 // Deployed Google Apps Script Web App URL (bound to study Google Sheet)
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxOqYIIAjsxo5xQuF6dczUr1LJqKq3Z8sM7Vl4i-IPiBXQnH7pGBRlkuZ0Xq8iC8o1DnQ/exec";
@@ -280,8 +280,19 @@ export function downloadExcelCsv(payload) {
     "selected_labels",
     "custom_answer",
     "interviewer_probe_notes",
+    "meta_domain",
+    "meta_category",
+    "meta_subcategory",
+    "meta_object_type",
+    "meta_keywords",
+    "meta_attributes",
+    "puzzle_complexity",
     "asset_source_status",
     "best_3d_platform",
+    "asset_uid",
+    "asset_license",
+    "asset_url",
+    "embed_3d_url",
     "fab_url",
     "sketchfab_url",
     "poly_haven_url",
@@ -313,8 +324,19 @@ export function downloadExcelCsv(payload) {
       r.selected_labels,
       r.custom_answer,
       r.probe_notes,
+      r.meta_domain,
+      r.meta_category,
+      r.meta_subcategory,
+      r.meta_object_type,
+      r.meta_keywords,
+      r.meta_attributes,
+      r.puzzle_complexity,
       r.asset_status,
       r.best_platform,
+      r.asset_uid,
+      r.asset_license,
+      r.asset_url,
+      r.embed_3d_url,
       r.fab_url,
       r.sketchfab_url,
       r.poly_haven_url,

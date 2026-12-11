@@ -1,20 +1,18 @@
 /*
- * VR 3D Puzzle — Participant Preference Interview Google Apps Script Receiver
+ * VR 3D Puzzle — Participant Preference Interview Google Apps Script Receiver (v1.1.0)
  * Modeled after tamu-game-lab/lob-game (V8 runtime, zero external libraries).
  *
- * Bound script: attach directly to your study Google Sheet (Extensions > Apps Script)
- * so SpreadsheetApp.getActiveSpreadsheet() writes directly to that Sheet.
+ * v1.1.0 upgrades:
+ *   - Adds automated structured metadata & 3D asset columns (meta_domain, meta_category,
+ *     meta_subcategory, meta_object_type, meta_keywords, meta_attributes, puzzle_complexity,
+ *     asset_uid, asset_license, asset_url, embed_3d_url).
+ *   - Matches columns dynamically by Row 1 header name and auto-appends new columns to the right
+ *     on existing tabs (safe in-place upgrade from v1.0.0 without shifting earlier rows!).
  *
- * Tabs created automatically:
- *   Study mode:    sessions, responses, showdown
- *   Practice mode: practice_sessions, practice_responses, practice_showdown
- *
- * Privacy: payload contents are research data and are NEVER written to execution logs.
- * Deduplication: batch IDs are cached for 6 hours via CacheService to absorb network retries.
  * Offline tests: node apps-script/test/run-tests.js
  */
 
-const SCRIPT_VERSION = 'vr-puzzle-interview-receiver 1.0.0 (2026-12-10)';
+const SCRIPT_VERSION = 'vr-puzzle-interview-receiver 1.1.0 (2026-12-10)';
 const SCHEMA = 1;
 
 const MAX_BODY_BYTES = 250 * 1024;
@@ -70,8 +68,19 @@ const RESPONSE_COLUMNS = [
   'selected_labels',
   'custom_answer',
   'probe_notes',
+  'meta_domain',
+  'meta_category',
+  'meta_subcategory',
+  'meta_object_type',
+  'meta_keywords',
+  'meta_attributes',
+  'puzzle_complexity',
   'asset_status',
   'best_platform',
+  'asset_uid',
+  'asset_license',
+  'asset_url',
+  'embed_3d_url',
   'fab_url',
   'sketchfab_url',
   'poly_haven_url',
@@ -139,22 +148,20 @@ function doPost(e) {
       const serverTime = new Date().toISOString();
       const counts = {};
 
-      // 1. Append session summary row
-      const sessionRow = buildRow(SESSION_COLUMNS, {
-        ...payload.session,
+      // 1. Append session summary object
+      const sessionObj = Object.assign({}, payload.session, {
         server_time: serverTime,
         app_version: payload.app_version || '',
         protocol_version: payload.protocol_version || '',
         batch: payload.batch
       });
       const sessionsTab = prefix + 'sessions';
-      appendRowsToTab(ss, sessionsTab, SESSION_COLUMNS, [sessionRow]);
+      appendObjectsToTab(ss, sessionsTab, SESSION_COLUMNS, [sessionObj]);
       counts[sessionsTab] = 1;
 
-      // 2. Append per-question response rows
-      const respRows = payload.responses.map(function (r) {
-        return buildRow(RESPONSE_COLUMNS, {
-          ...r,
+      // 2. Append per-question response objects
+      const respObjs = payload.responses.map(function (r) {
+        return Object.assign({}, r, {
           server_time: serverTime,
           session_uuid: payload.session.session_uuid,
           participant_id: payload.session.participant_id,
@@ -163,29 +170,28 @@ function doPost(e) {
         });
       });
       const respTab = prefix + 'responses';
-      if (respRows.length) {
-        appendRowsToTab(ss, respTab, RESPONSE_COLUMNS, respRows);
+      if (respObjs.length) {
+        appendObjectsToTab(ss, respTab, RESPONSE_COLUMNS, respObjs);
       }
-      counts[respTab] = respRows.length;
+      counts[respTab] = respObjs.length;
 
-      // 3. Append P-01 showdown matchup rows (if any)
+      // 3. Append P-01 showdown matchup objects
       const sdList = Array.isArray(payload.showdown) ? payload.showdown : [];
-      const sdRows = sdList.map(function (m) {
-        return buildRow(SHOWDOWN_COLUMNS, {
-          ...m,
+      const sdObjs = sdList.map(function (m) {
+        return Object.assign({}, m, {
           server_time: serverTime,
           session_uuid: payload.session.session_uuid,
           participant_id: payload.session.participant_id
         });
       });
       const sdTab = prefix + 'showdown';
-      if (sdRows.length) {
-        appendRowsToTab(ss, sdTab, SHOWDOWN_COLUMNS, sdRows);
-        counts[sdTab] = sdRows.length;
+      if (sdObjs.length) {
+        appendObjectsToTab(ss, sdTab, SHOWDOWN_COLUMNS, sdObjs);
+        counts[sdTab] = sdObjs.length;
       }
 
       cache.put(cacheKey, '1', BATCH_TTL_S);
-      const totalAppended = 1 + respRows.length + sdRows.length;
+      const totalAppended = 1 + respObjs.length + sdObjs.length;
       return jsonReply({ ok: true, appended: totalAppended, tabs: counts });
     } finally {
       lock.releaseLock();
@@ -222,27 +228,50 @@ function sanitizeCell(val) {
   if (typeof val === 'number') return isFinite(val) ? val : '';
   var s = String(val);
   if (s.length > MAX_TEXT) s = s.slice(0, MAX_TEXT);
-  // Prevent spreadsheet formula injection if free text starts with =, +, -, @
   if (/^[=+\-@]/.test(s)) s = "'" + s;
   return s;
 }
 
-function buildRow(columns, obj) {
-  return columns.map(function (col) {
-    return sanitizeCell(obj[col]);
-  });
-}
-
-function appendRowsToTab(ss, tabName, headers, rows) {
+/**
+ * Matches columns by Row 1 header names and automatically appends any newly introduced
+ * columns (e.g., v1.1.0 metadata columns on a v1.0.0 tab) on the right without shifting data.
+ */
+function appendObjectsToTab(ss, tabName, expectedColumns, objects) {
   var sheet = ss.getSheetByName(tabName);
+  var headers;
   if (!sheet) {
     sheet = ss.insertSheet(tabName);
+    headers = expectedColumns.slice();
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.setFrozenRows(1);
   } else if (sheet.getLastRow() === 0) {
+    headers = expectedColumns.slice();
     sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
     sheet.setFrozenRows(1);
+  } else {
+    var lastCol = Math.max(1, sheet.getLastColumn());
+    headers = sheet.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) {
+      return String(h || '').trim();
+    });
+    var added = [];
+    for (var i = 0; i < expectedColumns.length; i++) {
+      var colName = expectedColumns[i];
+      if (headers.indexOf(colName) === -1) {
+        headers.push(colName);
+        added.push(colName);
+      }
+    }
+    if (added.length) {
+      sheet.getRange(1, lastCol + 1, 1, added.length).setValues([added]);
+    }
   }
+
+  var rows = objects.map(function (obj) {
+    return headers.map(function (col) {
+      return sanitizeCell(obj[col]);
+    });
+  });
+
   var startRow = sheet.getLastRow() + 1;
   sheet.getRange(startRow, 1, rows.length, headers.length).setValues(rows);
 }

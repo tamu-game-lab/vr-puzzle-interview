@@ -99,6 +99,27 @@
       </div>
     </aside>
 
+    <!-- Interactive 360° 3D Spin Preview Modal -->
+    <div id="viewer-3d-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="viewer-3d-title">
+      <div class="modal-card modal-3d">
+        <div class="viewer-3d-head">
+          <div>
+            <h2 id="viewer-3d-title" class="modal-title">3D Preview</h2>
+            <p id="viewer-3d-meta" class="viewer-3d-meta"></p>
+          </div>
+          <button id="btn-3d-close-x" class="drawer-close" type="button" aria-label="Close 3D preview">✕</button>
+        </div>
+        <div class="viewer-3d-frame-wrap">
+          <iframe id="viewer-3d-iframe" title="Interactive 3D Model Preview" allow="autoplay; fullscreen; xr-spatial-tracking" allowfullscreen></iframe>
+        </div>
+        <p class="viewer-3d-tip">Drag with your finger or mouse to spin the 3D object all the way around.</p>
+        <div class="modal-actions" style="justify-content:space-between;">
+          <button id="btn-3d-close" class="nav-btn nav-btn-secondary" type="button">Close</button>
+          <button id="btn-3d-pick" class="nav-btn nav-btn-avocado" type="button">✓ Pick This Object</button>
+        </div>
+      </div>
+    </div>
+
     <!-- Custom "Something Else" Friendly Modal -->
     <div id="custom-modal" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="custom-modal-title">
       <div class="modal-card">

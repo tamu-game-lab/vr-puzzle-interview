@@ -33,4 +33,22 @@ Per the protocol packet (p. 5), skipped responses are recorded explicitly rather
 | `stage_scope` | `A1+P01` or `B+A1+P01` | Tracks whether optional Section B pitch mode was on |
 | `consent_confirmed` | `TRUE` | Interviewer-only Form S confirmation checkbox |
 | `top_1_label` ... `top_3_label` | `Apple Pie` | Final P-01 prioritized objects for VR puzzle creation |
-| `top_1_source` ... `top_3_source` | `https://www.fab.com/listings/...` | Direct 3D source link for Unity production |
+| `top_1_source` ... `top_3_source` | `https://sketchfab.com/3d-models/...` | Direct downloadable 3D source link for Unity production |
+
+## Automated Metadata & 3D Asset Columns (`responses` Tab)
+
+Every catalog pick **and** every free-text custom participant answer is automatically categorized before being saved to Google Sheets and Excel CSV:
+
+| Column | Example | Purpose |
+|---|---|---|
+| `meta_domain` | `Food & Drink` | Top-level preference domain |
+| `meta_category` | `Meals` | Mid-level category |
+| `meta_subcategory` | `Mexican & Tex-Mex` | Fine-grained subcategory |
+| `meta_object_type` | `edible_dish`, `vehicle`, `animal_pet`, `botanical` | Machine-readable object word type for automated grouping & Unity pool routing |
+| `meta_keywords` | `tamale, mexican, holiday, corn husk` | Normalized searchable keywords (merged with real 3D model API tags) |
+| `meta_attributes` | `color:red, year:1967, attr:vintage` | Auto-extracted colors, years, materials, and style attributes from custom text & probe notes |
+| `puzzle_complexity` | `simple` / `medium` / `complex` | Aligned with Neurovert VR puzzle pools (S / M / L) |
+| `asset_uid` | `58088fde80bb449c9da4e595ef8ea0d6` | Exact Sketchfab UID or Poly Haven CC0 ID |
+| `asset_license` | `CC0 (Public Domain)` / `CC Attribution` | License verified directly from the 3D platform API |
+| `asset_url` | `https://sketchfab.com/3d-models/...` | Direct page to grab the `.glb` / `.fbx` 3D mesh |
+| `embed_3d_url` | `https://sketchfab.com/models/.../embed` | Interactive 360° rotatable 3D viewer URL |
