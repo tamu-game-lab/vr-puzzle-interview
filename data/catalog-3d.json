@@ -1,10 +1,11 @@
 {
-  "generated_at": "2026-12-11T00:51:12.713Z",
+  "version": "2.0.0",
+  "generated_at": "2026-12-11T17:04:32.082Z",
   "summary": {
-    "total_items": 50,
-    "poly_haven_cc0": 1,
-    "sketchfab_downloadable": 47,
-    "nano_banana_fallback": 2
+    "total_items": 109,
+    "poly_haven_cc0": 25,
+    "sketchfab_downloadable": 83,
+    "nano_banana_fallback": 1
   },
   "items": {
     "cheeseburger": {
@@ -13,7 +14,7 @@
       "meta": {
         "domain": "Food & Drink",
         "category": "Meals",
-        "subcategory": "American & Comfort",
+        "subcategory": "Burgers & Sandwiches",
         "object_type": "edible_dish",
         "puzzle_complexity": "simple",
         "word_tags": [
@@ -21,10 +22,8 @@
           "cheeseburger",
           "hamburger",
           "beef",
-          "sandwich",
-          "american",
           "diner",
-          "comfort food"
+          "american"
         ],
         "source_tags": [
           "food",
@@ -66,16 +65,15 @@
       "meta": {
         "domain": "Food & Drink",
         "category": "Meals",
-        "subcategory": "Italian & Pizza",
+        "subcategory": "Pizza & Comfort",
         "object_type": "edible_dish",
         "puzzle_complexity": "simple",
         "word_tags": [
           "pizza",
           "pepperoni",
           "cheese",
-          "italian",
-          "pie",
-          "slice"
+          "slice",
+          "comfort food"
         ],
         "source_tags": [
           "scene",
@@ -111,106 +109,6 @@
         "studioFallbackImage": "assets/items/pizza.jpg"
       }
     },
-    "tacos": {
-      "id": "tacos",
-      "label": "Tacos",
-      "meta": {
-        "domain": "Food & Drink",
-        "category": "Meals",
-        "subcategory": "Mexican & Tex-Mex",
-        "object_type": "edible_dish",
-        "puzzle_complexity": "simple",
-        "word_tags": [
-          "taco",
-          "tacos",
-          "mexican",
-          "tex-mex",
-          "beef",
-          "salsa",
-          "tortilla"
-        ],
-        "source_tags": [
-          "food",
-          "meat",
-          "mexican",
-          "tomato",
-          "onion",
-          "tacos",
-          "avocado",
-          "taco",
-          "lime",
-          "spicy",
-          "carne",
-          "freemodel"
-        ],
-        "source_categories": [
-          "food-drink"
-        ]
-      },
-      "model3d": {
-        "platform": "Sketchfab (Downloadable)",
-        "status": "verified_3d",
-        "uid": "b6301075e0b74409a47b5622df2f0d9e",
-        "title": "Mexican food, taco love",
-        "author": "Zoltanfood",
-        "license": "CC Attribution",
-        "faceCount": 200594,
-        "vertexCount": 100271,
-        "assetUrl": "https://sketchfab.com/3d-models/none-b6301075e0b74409a47b5622df2f0d9e",
-        "embedUrl": "https://sketchfab.com/models/b6301075e0b74409a47b5622df2f0d9e/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/tacos.jpg",
-        "studioFallbackImage": "assets/items/tacos.jpg"
-      }
-    },
-    "tamales": {
-      "id": "tamales",
-      "label": "Tamales",
-      "meta": {
-        "domain": "Food & Drink",
-        "category": "Meals",
-        "subcategory": "Mexican & Tex-Mex",
-        "object_type": "edible_dish",
-        "puzzle_complexity": "simple",
-        "word_tags": [
-          "tamale",
-          "tamales",
-          "christmas",
-          "holiday",
-          "mexican",
-          "masa",
-          "corn husk",
-          "tradition"
-        ],
-        "source_tags": [
-          "culture",
-          "cultura",
-          "mexico",
-          "mexican",
-          "carne",
-          "hoja",
-          "rojos",
-          "tamales",
-          "handpainted"
-        ],
-        "source_categories": [
-          "food-drink"
-        ]
-      },
-      "model3d": {
-        "platform": "Sketchfab (Downloadable)",
-        "status": "verified_3d",
-        "uid": "e8618017e5a24ba58a4f24242b82d2f5",
-        "title": "Tamales Rojos",
-        "author": "Franci5coJavier",
-        "license": "CC Attribution",
-        "faceCount": 3544,
-        "vertexCount": 1841,
-        "assetUrl": "https://sketchfab.com/3d-models/none-e8618017e5a24ba58a4f24242b82d2f5",
-        "embedUrl": "https://sketchfab.com/models/e8618017e5a24ba58a4f24242b82d2f5/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/tamales.jpg",
-        "studioFallbackImage": "assets/items/tamales.jpg"
-      }
-    },
     "steak_bbq": {
       "id": "steak_bbq",
       "label": "Grilled Steak",
@@ -223,11 +121,9 @@
         "word_tags": [
           "steak",
           "beef",
-          "grill",
           "grilled",
           "ribeye",
           "steakhouse",
-          "meat",
           "dinner"
         ],
         "source_tags": [
@@ -280,8 +176,7 @@
           "brisket",
           "smoked",
           "texas",
-          "pork",
-          "grill"
+          "pork"
         ],
         "source_tags": [
           "bbq",
@@ -310,13 +205,200 @@
         "studioFallbackImage": "assets/items/bbq_ribs.jpg"
       }
     },
+    "fried_chicken": {
+      "id": "fried_chicken",
+      "label": "Fried Chicken",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Southern & Comfort",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "chicken",
+          "fried chicken",
+          "southern",
+          "crispy",
+          "comfort food"
+        ],
+        "source_tags": [
+          "food",
+          "chicken",
+          "3dscanning",
+          "fried",
+          "kfc",
+          "kfc-chicken",
+          "photoscan",
+          "photogrammetry",
+          "photocatch",
+          "photocatch3d"
+        ],
+        "source_categories": [
+          "food-drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "486c17037e7e41aa95044411bb77887c",
+        "title": "Krispy Fried Chicken",
+        "author": "Andrei Alexandrescu",
+        "license": "CC Attribution",
+        "faceCount": 100000,
+        "vertexCount": 50000,
+        "assetUrl": "https://sketchfab.com/3d-models/none-486c17037e7e41aa95044411bb77887c",
+        "embedUrl": "https://sketchfab.com/models/486c17037e7e41aa95044411bb77887c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/fried_chicken.jpg",
+        "studioFallbackImage": "assets/items/fried_chicken.jpg"
+      }
+    },
+    "roast_turkey": {
+      "id": "roast_turkey",
+      "label": "Roast Turkey",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Holiday Dishes",
+        "subcategory": "Roast & Family Meals",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "turkey",
+          "thanksgiving",
+          "holiday",
+          "roast",
+          "family",
+          "feast"
+        ],
+        "source_tags": [
+          "food",
+          "turkey",
+          "realistic",
+          "thanksgiving",
+          "rendering"
+        ],
+        "source_categories": [
+          "food-drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "b484609224624a65b81bf1ed5f24edc1",
+        "title": "THANKSGIVING TURKEY",
+        "author": "hahamaster22",
+        "license": "CC Attribution",
+        "faceCount": 173368,
+        "vertexCount": 86662,
+        "assetUrl": "https://sketchfab.com/3d-models/none-b484609224624a65b81bf1ed5f24edc1",
+        "embedUrl": "https://sketchfab.com/models/b484609224624a65b81bf1ed5f24edc1/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/roast_turkey.jpg",
+        "studioFallbackImage": "assets/items/roast_turkey.jpg"
+      }
+    },
+    "tacos": {
+      "id": "tacos",
+      "label": "Tacos",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Mexican & Tex-Mex",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "taco",
+          "tacos",
+          "mexican",
+          "tex-mex",
+          "beef",
+          "salsa"
+        ],
+        "source_tags": [
+          "food",
+          "meat",
+          "mexican",
+          "Tomato",
+          "onion",
+          "tacos",
+          "avocado",
+          "taco",
+          "lime",
+          "spicy",
+          "carne",
+          "freemodel"
+        ],
+        "source_categories": [
+          "Food & Drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "b6301075e0b74409a47b5622df2f0d9e",
+        "title": "Mexican food, taco love",
+        "author": "Zoltanfood",
+        "license": "CC Attribution",
+        "faceCount": 200594,
+        "vertexCount": 100271,
+        "assetUrl": "https://sketchfab.com/3d-models/mexican-food-taco-love-b6301075e0b74409a47b5622df2f0d9e",
+        "embedUrl": "https://sketchfab.com/models/b6301075e0b74409a47b5622df2f0d9e/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/tacos.jpg",
+        "studioFallbackImage": "assets/items/tacos.jpg"
+      }
+    },
+    "tamales": {
+      "id": "tamales",
+      "label": "Tamales",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Holiday Dishes",
+        "subcategory": "Mexican & Tex-Mex",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "tamale",
+          "tamales",
+          "christmas",
+          "holiday",
+          "mexican",
+          "tradition"
+        ],
+        "source_tags": [
+          "culture",
+          "cultura",
+          "mexico",
+          "mexican",
+          "carne",
+          "hoja",
+          "rojos",
+          "tamales",
+          "handpainted"
+        ],
+        "source_categories": [
+          "food-drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "e8618017e5a24ba58a4f24242b82d2f5",
+        "title": "Tamales Rojos",
+        "author": "Franci5coJavier",
+        "license": "CC Attribution",
+        "faceCount": 3544,
+        "vertexCount": 1841,
+        "assetUrl": "https://sketchfab.com/3d-models/none-e8618017e5a24ba58a4f24242b82d2f5",
+        "embedUrl": "https://sketchfab.com/models/e8618017e5a24ba58a4f24242b82d2f5/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/tamales.jpg",
+        "studioFallbackImage": "assets/items/tamales.jpg"
+      }
+    },
     "ramen": {
       "id": "ramen",
       "label": "Ramen Bowl",
       "meta": {
         "domain": "Food & Drink",
         "category": "Meals",
-        "subcategory": "Asian Dishes",
+        "subcategory": "Soups & Noodles",
         "object_type": "edible_dish",
         "puzzle_complexity": "medium",
         "word_tags": [
@@ -326,7 +408,6 @@
           "bowl",
           "asian",
           "japanese",
-          "chinese",
           "broth"
         ],
         "source_tags": [
@@ -368,7 +449,7 @@
       "meta": {
         "domain": "Food & Drink",
         "category": "Meals",
-        "subcategory": "Asian Dishes",
+        "subcategory": "Seafood & Asian",
         "object_type": "edible_dish",
         "puzzle_complexity": "medium",
         "word_tags": [
@@ -378,8 +459,7 @@
           "japanese",
           "asian",
           "fish",
-          "salmon",
-          "rice"
+          "salmon"
         ],
         "source_tags": [
           "food",
@@ -414,126 +494,36 @@
         "studioFallbackImage": "assets/items/sushi_plate.jpg"
       }
     },
-    "roast_turkey": {
-      "id": "roast_turkey",
-      "label": "Roast Turkey",
-      "meta": {
-        "domain": "Food & Drink",
-        "category": "Holiday & Family Dishes",
-        "subcategory": "Roast & Family Dinners",
-        "object_type": "edible_dish",
-        "puzzle_complexity": "medium",
-        "word_tags": [
-          "turkey",
-          "thanksgiving",
-          "holiday",
-          "roast",
-          "family",
-          "feast",
-          "tradition"
-        ],
-        "source_tags": [
-          "food",
-          "turkey",
-          "realistic",
-          "thanksgiving",
-          "rendering"
-        ],
-        "source_categories": [
-          "food-drink"
-        ]
-      },
-      "model3d": {
-        "platform": "Sketchfab (Downloadable)",
-        "status": "verified_3d",
-        "uid": "b484609224624a65b81bf1ed5f24edc1",
-        "title": "THANKSGIVING TURKEY",
-        "author": "hahamaster22",
-        "license": "CC Attribution",
-        "faceCount": 173368,
-        "vertexCount": 86662,
-        "assetUrl": "https://sketchfab.com/3d-models/none-b484609224624a65b81bf1ed5f24edc1",
-        "embedUrl": "https://sketchfab.com/models/b484609224624a65b81bf1ed5f24edc1/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/roast_turkey.jpg",
-        "studioFallbackImage": "assets/items/roast_turkey.jpg"
-      }
-    },
-    "pasta_italian": {
-      "id": "pasta_italian",
-      "label": "Spaghetti",
+    "pancakes": {
+      "id": "pancakes",
+      "label": "Pancakes",
       "meta": {
         "domain": "Food & Drink",
         "category": "Meals",
-        "subcategory": "Italian & Pizza",
-        "object_type": "edible_dish",
-        "puzzle_complexity": "medium",
-        "word_tags": [
-          "spaghetti",
-          "pasta",
-          "meatballs",
-          "italian",
-          "marinara",
-          "noodles",
-          "lasagna"
-        ],
-        "source_tags": [
-          "food",
-          "restaurant",
-          "cuisine",
-          "dinner",
-          "meal",
-          "italian",
-          "pasta",
-          "spaghetti"
-        ],
-        "source_categories": [
-          "Art & Abstract",
-          "Food & Drink"
-        ]
-      },
-      "model3d": {
-        "platform": "Sketchfab (Downloadable)",
-        "status": "verified_3d",
-        "uid": "bcac7297f6f44b049a12fdf281e9603d",
-        "title": "Spaghetti Dish",
-        "author": "saurabh.buradkar7",
-        "license": "Free Standard",
-        "faceCount": 2035,
-        "vertexCount": 2057,
-        "assetUrl": "https://sketchfab.com/3d-models/spaghetti-dish-bcac7297f6f44b049a12fdf281e9603d",
-        "embedUrl": "https://sketchfab.com/models/bcac7297f6f44b049a12fdf281e9603d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/pasta_italian.jpg",
-        "studioFallbackImage": "assets/items/pasta_italian.jpg"
-      }
-    },
-    "fried_chicken": {
-      "id": "fried_chicken",
-      "label": "Fried Chicken",
-      "meta": {
-        "domain": "Food & Drink",
-        "category": "Meals",
-        "subcategory": "American & Comfort",
+        "subcategory": "Breakfast",
         "object_type": "edible_dish",
         "puzzle_complexity": "simple",
         "word_tags": [
-          "chicken",
-          "fried chicken",
-          "roast chicken",
-          "southern",
-          "comfort food",
-          "dinner"
+          "pancakes",
+          "breakfast",
+          "syrup",
+          "waffles",
+          "morning",
+          "diner"
         ],
         "source_tags": [
           "food",
-          "chicken",
-          "3dscanning",
-          "fried",
-          "kfc",
-          "kfc-chicken",
-          "photoscan",
-          "photogrammetry",
-          "photocatch",
-          "photocatch3d"
+          "breakfast",
+          "banana",
+          "sweet",
+          "dessert",
+          "strawberry",
+          "pancake",
+          "handpainted",
+          "blender",
+          "lowpoly",
+          "stylized",
+          "tasty-food"
         ],
         "source_categories": [
           "food-drink"
@@ -542,16 +532,201 @@
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "486c17037e7e41aa95044411bb77887c",
-        "title": "Krispy Fried Chicken",
-        "author": "Andrei Alexandrescu",
+        "uid": "be45b00aaad6477cb58a63199e0e2180",
+        "title": "🥞🍌Mouthwatering banana pancakes in syrup🥞🍌",
+        "author": "nottodayrender",
         "license": "CC Attribution",
-        "faceCount": 100000,
-        "vertexCount": 50000,
-        "assetUrl": "https://sketchfab.com/3d-models/none-486c17037e7e41aa95044411bb77887c",
-        "embedUrl": "https://sketchfab.com/models/486c17037e7e41aa95044411bb77887c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/fried_chicken.jpg",
-        "studioFallbackImage": "assets/items/fried_chicken.jpg"
+        "faceCount": 10927,
+        "vertexCount": 5627,
+        "assetUrl": "https://sketchfab.com/3d-models/none-be45b00aaad6477cb58a63199e0e2180",
+        "embedUrl": "https://sketchfab.com/models/be45b00aaad6477cb58a63199e0e2180/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/pancakes.jpg",
+        "studioFallbackImage": "assets/models/pancakes.jpg"
+      }
+    },
+    "sub_sandwich": {
+      "id": "sub_sandwich",
+      "label": "Sub Sandwich",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Burgers & Sandwiches",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "sandwich",
+          "sub",
+          "hoagie",
+          "lunch",
+          "deli",
+          "bread"
+        ],
+        "source_tags": [
+          "sandwich",
+          "photos",
+          "3dc",
+          "foodscan",
+          "agisoft",
+          "photogrammetry",
+          "3d",
+          "3dscan"
+        ],
+        "source_categories": [
+          "food-drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "a075f9b382f24e4e85363a3af97fe0a9",
+        "title": "Sub Mid Poly",
+        "author": "Spenser C Dickerson",
+        "license": "CC Attribution",
+        "faceCount": 125287,
+        "vertexCount": 62644,
+        "assetUrl": "https://sketchfab.com/3d-models/none-a075f9b382f24e4e85363a3af97fe0a9",
+        "embedUrl": "https://sketchfab.com/models/a075f9b382f24e4e85363a3af97fe0a9/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/sub_sandwich.jpg",
+        "studioFallbackImage": "assets/models/sub_sandwich.jpg"
+      }
+    },
+    "croissant": {
+      "id": "croissant",
+      "label": "Croissant",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Bakery & Breakfast",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "croissant",
+          "bread",
+          "bakery",
+          "pastry",
+          "breakfast",
+          "roll"
+        ],
+        "source_tags": [
+          "food",
+          "pastry",
+          "baked goods",
+          "french",
+          "breakfast",
+          "bakery",
+          "savory"
+        ],
+        "source_categories": [
+          "props",
+          "food"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "croissant",
+        "title": "Croissant",
+        "author": "Greg Zaal, Dario Barresi",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/croissant",
+        "embedUrl": "https://sketchfab.com/models/00fa904eac334cb9b235b6b3203031fb/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/croissant.png",
+        "studioFallbackImage": "assets/models/croissant.png"
+      }
+    },
+    "fresh_apple": {
+      "id": "fresh_apple",
+      "label": "Fresh Apple",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Fresh Fruit",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "apple",
+          "fruit",
+          "fresh",
+          "snack",
+          "orchard",
+          "healthy"
+        ],
+        "source_tags": [
+          "food",
+          "fruit",
+          "apple",
+          "fruitbowl",
+          "red",
+          "ripe",
+          "fresh",
+          "organic",
+          "stem",
+          "ripe apple"
+        ],
+        "source_categories": [
+          "food",
+          "nature"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "food_apple_01",
+        "title": "Food Apple 01",
+        "author": "Oliver Harries",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/food_apple_01",
+        "embedUrl": "https://sketchfab.com/models/dc5a0c0c439942d58d038a10d7064c91/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/fresh_apple.png",
+        "studioFallbackImage": "assets/models/fresh_apple.png"
+      }
+    },
+    "bananas": {
+      "id": "bananas",
+      "label": "Bananas",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Meals",
+        "subcategory": "Fresh Fruit",
+        "object_type": "edible_dish",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "bananas",
+          "fruit",
+          "fresh",
+          "snack",
+          "breakfast"
+        ],
+        "source_tags": [
+          "banana bunch",
+          "yellow",
+          "single banana",
+          "ripe",
+          "fruit"
+        ],
+        "source_categories": [
+          "food",
+          "collection: project_lighthouse",
+          "nature"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "bananas",
+        "title": "Bananas",
+        "author": "Alexander Shulha",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/bananas",
+        "embedUrl": "https://sketchfab.com/models/8f591ee93e2f4690b896b14f2b2a5202/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/bananas.png",
+        "studioFallbackImage": "assets/models/bananas.png"
       }
     },
     "apple_pie": {
@@ -560,17 +735,16 @@
       "meta": {
         "domain": "Food & Drink",
         "category": "Desserts & Snacks",
-        "subcategory": "Warm Pies",
+        "subcategory": "Pies",
         "object_type": "edible_dessert",
         "puzzle_complexity": "simple",
         "word_tags": [
           "pie",
           "apple pie",
-          "crust",
           "baking",
           "dessert",
-          "sweet",
-          "homemade"
+          "homemade",
+          "crust"
         ],
         "source_tags": [
           "food",
@@ -600,23 +774,22 @@
         "studioFallbackImage": "assets/items/apple_pie.jpg"
       }
     },
-    "pecan_pie": {
-      "id": "pecan_pie",
-      "label": "Pecan Pie",
+    "pumpkin_pie": {
+      "id": "pumpkin_pie",
+      "label": "Pumpkin Pie",
       "meta": {
         "domain": "Food & Drink",
         "category": "Desserts & Snacks",
-        "subcategory": "Warm Pies",
+        "subcategory": "Pies",
         "object_type": "edible_dessert",
         "puzzle_complexity": "simple",
         "word_tags": [
-          "pecan pie",
           "pumpkin pie",
+          "pecan pie",
           "pie",
           "thanksgiving",
           "dessert",
-          "nuts",
-          "baking"
+          "holiday"
         ],
         "source_tags": [
           "food",
@@ -643,174 +816,165 @@
         "vertexCount": 4081,
         "assetUrl": "https://sketchfab.com/3d-models/none-4a922651619b4d679fc47d3ce57374e8",
         "embedUrl": "https://sketchfab.com/models/4a922651619b4d679fc47d3ce57374e8/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/pecan_pie.jpg",
-        "studioFallbackImage": "assets/items/pecan_pie.jpg"
+        "thumbnailLocal": "assets/models/pumpkin_pie.jpg",
+        "studioFallbackImage": "assets/models/pumpkin_pie.jpg"
       }
     },
-    "birthday_cake": {
-      "id": "birthday_cake",
-      "label": "Birthday Cake",
-      "meta": {
-        "domain": "Food & Drink",
-        "category": "Desserts & Snacks",
-        "subcategory": "Cakes & Cupcakes",
-        "object_type": "edible_dessert",
-        "puzzle_complexity": "simple",
-        "word_tags": [
-          "cake",
-          "birthday cake",
-          "frosting",
-          "candles",
-          "celebration",
-          "dessert",
-          "cupcake"
-        ],
-        "source_tags": [
-          "cake",
-          "handpaint",
-          "birthday",
-          "game",
-          "3d",
-          "blender",
-          "lowpoly",
-          "viedinh"
-        ],
-        "source_categories": [
-          "Food & Drink"
-        ]
-      },
-      "model3d": {
-        "platform": "Sketchfab (Downloadable)",
-        "status": "verified_3d",
-        "uid": "87f446798bb544c6b0dca2504b1f9d50",
-        "title": "Birthday Cake !",
-        "author": "Vie Dinh",
-        "license": "CC Attribution",
-        "faceCount": 1910,
-        "vertexCount": 1043,
-        "assetUrl": "https://sketchfab.com/3d-models/birthday-cake-87f446798bb544c6b0dca2504b1f9d50",
-        "embedUrl": "https://sketchfab.com/models/87f446798bb544c6b0dca2504b1f9d50/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/birthday_cake.jpg",
-        "studioFallbackImage": "assets/items/birthday_cake.jpg"
-      }
-    },
-    "chocolate_cake": {
-      "id": "chocolate_cake",
+    "strawberry_cake": {
+      "id": "strawberry_cake",
       "label": "Chocolate Cake",
       "meta": {
         "domain": "Food & Drink",
         "category": "Desserts & Snacks",
-        "subcategory": "Cakes & Cupcakes",
+        "subcategory": "Cakes",
         "object_type": "edible_dessert",
         "puzzle_complexity": "simple",
         "word_tags": [
-          "chocolate",
           "chocolate cake",
-          "fudge",
           "cake",
+          "strawberry",
+          "frosting",
           "dessert",
-          "brownie",
-          "sweet"
+          "birthday"
         ],
         "source_tags": [
-          "food",
-          "product",
+          "cooking",
+          "culinary",
           "cake",
-          "coffee",
-          "visualization",
-          "desert",
-          "pie",
-          "valentine",
-          "store",
-          "birthday",
-          "sale",
-          "sweets"
+          "baked goods",
+          "bakery",
+          "treat"
         ],
         "source_categories": [
-          "Art & Abstract",
-          "Food & Drink"
+          "props",
+          "food"
         ]
       },
       "model3d": {
-        "platform": "Sketchfab (Downloadable)",
+        "platform": "Poly Haven (CC0)",
         "status": "verified_3d",
-        "uid": "2f066d87d3fb4067bba10f8d159bb7da",
-        "title": "Chocolate tart",
-        "author": "Zeps3D",
-        "license": "CC Attribution",
-        "faceCount": 37174,
-        "vertexCount": 19413,
-        "assetUrl": "https://sketchfab.com/3d-models/chocolate-tart-2f066d87d3fb4067bba10f8d159bb7da",
-        "embedUrl": "https://sketchfab.com/models/2f066d87d3fb4067bba10f8d159bb7da/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/chocolate_cake.jpg",
-        "studioFallbackImage": "assets/items/chocolate_cake.jpg"
+        "uid": "strawberry_chocolate_cake",
+        "title": "Strawberry Chocolate Cake",
+        "author": "Kuutti Siitonen",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/strawberry_chocolate_cake",
+        "embedUrl": "https://sketchfab.com/models/25cb947523084ee6998d4d3696935c2c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/strawberry_cake.png",
+        "studioFallbackImage": "assets/models/strawberry_cake.png"
       }
     },
-    "ice_cream_cone": {
-      "id": "ice_cream_cone",
-      "label": "Ice Cream",
+    "carrot_cake": {
+      "id": "carrot_cake",
+      "label": "Carrot Cake",
       "meta": {
         "domain": "Food & Drink",
         "category": "Desserts & Snacks",
-        "subcategory": "Ice Cream & Cold",
+        "subcategory": "Cakes",
         "object_type": "edible_dessert",
         "puzzle_complexity": "simple",
         "word_tags": [
-          "ice cream",
-          "cone",
-          "sundae",
-          "vanilla",
-          "strawberry",
-          "cold",
-          "scoop",
-          "treat"
+          "carrot cake",
+          "cake",
+          "cream cheese",
+          "dessert",
+          "bakery"
         ],
         "source_tags": [
-          "ice",
-          "cream",
-          "cone",
-          "candy",
-          "delicious",
-          "icecream",
-          "cold",
-          "tasty"
+          "baked goods",
+          "cake",
+          "carrot",
+          "food",
+          "bakery",
+          "dish",
+          "cooking",
+          "dessert"
         ],
         "source_categories": [
-          "Food & Drink"
+          "food",
+          "props"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "carrot_cake",
+        "title": "Carrot Cake",
+        "author": "Greg Zaal, James Ray Cock",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/carrot_cake",
+        "embedUrl": "https://sketchfab.com/models/b8b825cc7d504926a57811e847cbaa35/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/carrot_cake.png",
+        "studioFallbackImage": "assets/models/carrot_cake.png"
+      }
+    },
+    "cheesecake": {
+      "id": "cheesecake",
+      "label": "Cheesecake",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Desserts & Snacks",
+        "subcategory": "Cakes",
+        "object_type": "edible_dessert",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "cheesecake",
+          "cake",
+          "dessert",
+          "sweet",
+          "slice"
+        ],
+        "source_tags": [
+          "cake",
+          "bake",
+          "3dscanning",
+          "app",
+          "tasty",
+          "3ddesign",
+          "bakery",
+          "cheese",
+          "free3dmodel",
+          "foodporn",
+          "3dfood",
+          "cheesecake"
+        ],
+        "source_categories": [
+          "food-drink"
         ]
       },
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "8d283399dde7478f8aa977b48a427c36",
-        "title": "ICECREAM",
-        "author": "gelmi.com.br",
+        "uid": "7290e12a31d04cb3892049f379c4bafb",
+        "title": "Cheese Cake",
+        "author": "rebuilderai",
         "license": "CC Attribution",
-        "faceCount": 61604,
-        "vertexCount": 30603,
-        "assetUrl": "https://sketchfab.com/3d-models/icecream-8d283399dde7478f8aa977b48a427c36",
-        "embedUrl": "https://sketchfab.com/models/8d283399dde7478f8aa977b48a427c36/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/ice_cream_cone.jpg",
-        "studioFallbackImage": "assets/items/ice_cream_cone.jpg"
+        "faceCount": 26864,
+        "vertexCount": 13434,
+        "assetUrl": "https://sketchfab.com/3d-models/none-7290e12a31d04cb3892049f379c4bafb",
+        "embedUrl": "https://sketchfab.com/models/7290e12a31d04cb3892049f379c4bafb/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/cheesecake.jpg",
+        "studioFallbackImage": "assets/models/cheesecake.jpg"
       }
     },
     "glazed_donuts": {
       "id": "glazed_donuts",
-      "label": "Donuts",
+      "label": "Chocolate Donut",
       "meta": {
         "domain": "Food & Drink",
         "category": "Desserts & Snacks",
-        "subcategory": "Donuts & Cookies",
+        "subcategory": "Bakery Treats",
         "object_type": "edible_dessert",
         "puzzle_complexity": "simple",
         "word_tags": [
           "donut",
           "doughnut",
-          "cookies",
-          "pastry",
+          "chocolate",
           "bakery",
           "glazed",
-          "snack",
           "treat"
         ],
         "source_tags": [
@@ -841,6 +1005,94 @@
         "studioFallbackImage": "assets/items/glazed_donuts.jpg"
       }
     },
+    "cookies": {
+      "id": "cookies",
+      "label": "Chocolate Chip Cookies",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Desserts & Snacks",
+        "subcategory": "Bakery Treats",
+        "object_type": "edible_dessert",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "cookies",
+          "chocolate chip",
+          "baking",
+          "homemade",
+          "snack",
+          "treat"
+        ],
+        "source_tags": [
+          "cookies",
+          "cookie",
+          "jar",
+          "3december2022challenge"
+        ],
+        "source_categories": [
+          "food-drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "372cc5bca9e54c579d8399a18e686b24",
+        "title": "Cookies in the jar",
+        "author": "sheana",
+        "license": "CC Attribution",
+        "faceCount": 46984,
+        "vertexCount": 24184,
+        "assetUrl": "https://sketchfab.com/3d-models/none-372cc5bca9e54c579d8399a18e686b24",
+        "embedUrl": "https://sketchfab.com/models/372cc5bca9e54c579d8399a18e686b24/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/cookies.jpg",
+        "studioFallbackImage": "assets/models/cookies.jpg"
+      }
+    },
+    "ice_cream_cone": {
+      "id": "ice_cream_cone",
+      "label": "Ice Cream",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Desserts & Snacks",
+        "subcategory": "Cold Treats",
+        "object_type": "edible_dessert",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "ice cream",
+          "cone",
+          "sundae",
+          "cold",
+          "scoop",
+          "sweet"
+        ],
+        "source_tags": [
+          "ice",
+          "cream",
+          "cone",
+          "candy",
+          "delicious",
+          "icecream",
+          "cold",
+          "tasty"
+        ],
+        "source_categories": [
+          "Food & Drink"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "8d283399dde7478f8aa977b48a427c36",
+        "title": "ICECREAM",
+        "author": "gelmi.com.br",
+        "license": "CC Attribution",
+        "faceCount": 61604,
+        "vertexCount": 30603,
+        "assetUrl": "https://sketchfab.com/3d-models/icecream-8d283399dde7478f8aa977b48a427c36",
+        "embedUrl": "https://sketchfab.com/models/8d283399dde7478f8aa977b48a427c36/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/ice_cream_cone.jpg",
+        "studioFallbackImage": "assets/items/ice_cream_cone.jpg"
+      }
+    },
     "coffee_mug": {
       "id": "coffee_mug",
       "label": "Coffee Mug",
@@ -854,11 +1106,8 @@
           "coffee",
           "mug",
           "cup",
-          "espresso",
-          "latte",
           "morning",
-          "hot drink",
-          "ceramic"
+          "hot drink"
         ],
         "source_tags": [
           "drink",
@@ -893,6 +1142,57 @@
         "studioFallbackImage": "assets/items/coffee_mug.jpg"
       }
     },
+    "tea_set": {
+      "id": "tea_set",
+      "label": "Tea Set",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Drinks",
+        "subcategory": "Hot Drinks",
+        "object_type": "vessel_drink",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "tea",
+          "tea set",
+          "teacup",
+          "teapot",
+          "porcelain",
+          "hot tea"
+        ],
+        "source_tags": [
+          "antique",
+          "tea",
+          "cup",
+          "english",
+          "ornate",
+          "vintage",
+          "floral",
+          "decorative",
+          "ceramic",
+          "food",
+          "coffee",
+          "victorian"
+        ],
+        "source_categories": [
+          "props",
+          "dishes"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "tea_set_01",
+        "title": "Tea Set 01",
+        "author": "James Ray Cock, Rico Cilliers, Jurita Burger",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/tea_set_01",
+        "embedUrl": "https://sketchfab.com/models/b23372f198414315a7cf51c9afd17121/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/tea_set.png",
+        "studioFallbackImage": "assets/models/tea_set.png"
+      }
+    },
     "teapot": {
       "id": "teapot",
       "label": "Teapot",
@@ -903,13 +1203,11 @@
         "object_type": "vessel_drink",
         "puzzle_complexity": "simple",
         "word_tags": [
-          "tea",
           "teapot",
-          "teacup",
-          "hot tea",
+          "tea",
           "kettle",
-          "ceramic",
-          "keepsake"
+          "keepsake",
+          "hot drink"
         ],
         "source_tags": [
           "teapot",
@@ -960,9 +1258,7 @@
           "lemonade",
           "ice",
           "cold drink",
-          "lemon",
-          "glass",
-          "summer"
+          "glass"
         ],
         "source_tags": [
           "drink",
@@ -1000,7 +1296,7 @@
     },
     "classic_soda": {
       "id": "classic_soda",
-      "label": "Classic Soda",
+      "label": "Soda Bottle",
       "meta": {
         "domain": "Food & Drink",
         "category": "Drinks",
@@ -1013,9 +1309,7 @@
           "coke",
           "dr pepper",
           "root beer",
-          "bottle",
-          "pop",
-          "soft drink"
+          "bottle"
         ],
         "source_tags": [
           "bar",
@@ -1051,9 +1345,57 @@
         "studioFallbackImage": "assets/items/classic_soda.jpg"
       }
     },
+    "vintage_kettle": {
+      "id": "vintage_kettle",
+      "label": "Vintage Kettle",
+      "meta": {
+        "domain": "Food & Drink",
+        "category": "Drinks",
+        "subcategory": "Hot Drinks",
+        "object_type": "vessel_drink",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "kettle",
+          "tea",
+          "coffee",
+          "vintage",
+          "kitchen"
+        ],
+        "source_tags": [
+          "old",
+          "vintage",
+          "antique",
+          "electric",
+          "gooseneck spout",
+          "metal",
+          "rusted",
+          "dirty",
+          "traditional"
+        ],
+        "source_categories": [
+          "collection: project_lighthouse",
+          "decorative",
+          "appliances"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "vintage_electric_kettle",
+        "title": "Vintage Electric Kettle",
+        "author": "SV Garip",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/vintage_electric_kettle",
+        "embedUrl": "https://sketchfab.com/models/7076495f9b5946c596dbd3475972a1db/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/vintage_kettle.png",
+        "studioFallbackImage": "assets/models/vintage_kettle.png"
+      }
+    },
     "football_helmet": {
       "id": "football_helmet",
-      "label": "Football",
+      "label": "Football Helmet",
       "meta": {
         "domain": "Logos & Symbols",
         "category": "Sports",
@@ -1065,12 +1407,8 @@
           "helmet",
           "nfl",
           "college football",
-          "cowboys",
-          "aggies",
-          "longhorns",
           "sports",
-          "team",
-          "mascot"
+          "team"
         ],
         "source_tags": [
           "nfl",
@@ -1097,58 +1435,91 @@
         "studioFallbackImage": "assets/items/football_helmet.jpg"
       }
     },
-    "baseball_glove": {
-      "id": "baseball_glove",
-      "label": "Baseball",
+    "american_football": {
+      "id": "american_football",
+      "label": "Football",
       "meta": {
         "domain": "Logos & Symbols",
         "category": "Sports",
-        "subcategory": "Baseball",
+        "subcategory": "Football",
         "object_type": "sports_equipment",
-        "puzzle_complexity": "medium",
+        "puzzle_complexity": "simple",
         "word_tags": [
-          "baseball",
-          "glove",
-          "mitt",
-          "mlb",
-          "astros",
-          "rangers",
-          "sports",
-          "team",
-          "ballpark"
+          "football",
+          "pigskin",
+          "nfl",
+          "college",
+          "sports"
         ],
         "source_tags": [
-          "baseball",
-          "bat",
-          "equipment",
-          "slam",
-          "dirty",
-          "mlb",
-          "glove",
-          "athletics",
-          "softball",
-          "hit",
-          "catcher",
-          "batter"
+          "trnio",
+          "meshmixer",
+          "1scanaday",
+          "lidarscanchallenge"
         ],
         "source_categories": [
-          "fashion-style",
           "sports-fitness"
         ]
       },
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "d3fc493a6cdf4535a9165a3eb07a8cc3",
-        "title": "Baseball ball",
-        "author": "VFX Stevenz",
+        "uid": "3e58813af68e4a7c99538e1e7558eace",
+        "title": "American Football ball Scan",
+        "author": "patritevi",
         "license": "CC Attribution",
-        "faceCount": 50802,
-        "vertexCount": 27454,
-        "assetUrl": "https://sketchfab.com/3d-models/none-d3fc493a6cdf4535a9165a3eb07a8cc3",
-        "embedUrl": "https://sketchfab.com/models/d3fc493a6cdf4535a9165a3eb07a8cc3/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/baseball_glove.jpg",
-        "studioFallbackImage": "assets/items/baseball_glove.jpg"
+        "faceCount": 148128,
+        "vertexCount": 76754,
+        "assetUrl": "https://sketchfab.com/3d-models/none-3e58813af68e4a7c99538e1e7558eace",
+        "embedUrl": "https://sketchfab.com/models/3e58813af68e4a7c99538e1e7558eace/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/american_football.jpg",
+        "studioFallbackImage": "assets/models/american_football.jpg"
+      }
+    },
+    "baseball": {
+      "id": "baseball",
+      "label": "Baseball",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Sports",
+        "subcategory": "Baseball",
+        "object_type": "sports_equipment",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "baseball",
+          "mlb",
+          "astros",
+          "rangers",
+          "sports",
+          "ballpark"
+        ],
+        "source_tags": [
+          "baseball",
+          "sports",
+          "dirty",
+          "realistic",
+          "old",
+          "ball",
+          "3december2021",
+          "noai"
+        ],
+        "source_categories": [
+          "sports-fitness"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "596281bfcda140ff816c19694deca819",
+        "title": "Old Baseball",
+        "author": "jakecircles",
+        "license": "CC Attribution",
+        "faceCount": 58053,
+        "vertexCount": 32599,
+        "assetUrl": "https://sketchfab.com/3d-models/none-596281bfcda140ff816c19694deca819",
+        "embedUrl": "https://sketchfab.com/models/596281bfcda140ff816c19694deca819/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/baseball.jpg",
+        "studioFallbackImage": "assets/models/baseball.jpg"
       }
     },
     "basketball": {
@@ -1166,9 +1537,7 @@
           "spurs",
           "mavericks",
           "rockets",
-          "hoops",
-          "sports",
-          "team"
+          "sports"
         ],
         "source_tags": [
           "orange",
@@ -1205,7 +1574,7 @@
     },
     "soccer_ball": {
       "id": "soccer_ball",
-      "label": "Soccer",
+      "label": "Soccer Ball",
       "meta": {
         "domain": "Logos & Symbols",
         "category": "Sports",
@@ -1216,9 +1585,8 @@
           "soccer",
           "futbol",
           "ball",
-          "world cup",
           "sports",
-          "team"
+          "world cup"
         ],
         "source_tags": [
           "football",
@@ -1245,6 +1613,181 @@
         "studioFallbackImage": "assets/items/soccer_ball.jpg"
       }
     },
+    "golf_ball": {
+      "id": "golf_ball",
+      "label": "Golf",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Sports",
+        "subcategory": "Golf",
+        "object_type": "sports_equipment",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "golf",
+          "golf ball",
+          "club",
+          "greens",
+          "sports"
+        ],
+        "source_tags": [
+          "golf",
+          "sports",
+          "game-ready",
+          "free3dmodel",
+          "golf-ball",
+          "gameasset",
+          "3dmodel",
+          "ball"
+        ],
+        "source_categories": [
+          "science-technology",
+          "sports-fitness"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "5511abe5c04e4257b90db94dbd173540",
+        "title": "Free 3D Golf Ball Model with PBR Texture !",
+        "author": "B1Blender",
+        "license": "CC Attribution",
+        "faceCount": 38400,
+        "vertexCount": 19202,
+        "assetUrl": "https://sketchfab.com/3d-models/none-5511abe5c04e4257b90db94dbd173540",
+        "embedUrl": "https://sketchfab.com/models/5511abe5c04e4257b90db94dbd173540/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/golf_ball.jpg",
+        "studioFallbackImage": "assets/models/golf_ball.jpg"
+      }
+    },
+    "tennis_racket": {
+      "id": "tennis_racket",
+      "label": "Tennis",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Sports",
+        "subcategory": "Tennis",
+        "object_type": "sports_equipment",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "tennis",
+          "racket",
+          "court",
+          "sports"
+        ],
+        "source_tags": [
+          "dae",
+          "stl",
+          "wilson",
+          "obj",
+          "fbx",
+          "tennis",
+          "highresolution",
+          "racket",
+          "highquality",
+          "middlepoly",
+          "blender",
+          "free"
+        ],
+        "source_categories": [
+          "sports-fitness"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "599589f98217465f960310104b7aa474",
+        "title": "Tennis Racket Wilson Blade",
+        "author": "Murzin",
+        "license": "CC Attribution",
+        "faceCount": 26748,
+        "vertexCount": 13046,
+        "assetUrl": "https://sketchfab.com/3d-models/none-599589f98217465f960310104b7aa474",
+        "embedUrl": "https://sketchfab.com/models/599589f98217465f960310104b7aa474/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/tennis_racket.jpg",
+        "studioFallbackImage": "assets/models/tennis_racket.jpg"
+      }
+    },
+    "bowling_ball": {
+      "id": "bowling_ball",
+      "label": "Bowling",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Sports",
+        "subcategory": "Bowling",
+        "object_type": "sports_equipment",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "bowling",
+          "bowling ball",
+          "pins",
+          "league",
+          "sports"
+        ],
+        "source_tags": [
+          "bowling",
+          "bowlingball",
+          "bowling-ball"
+        ],
+        "source_categories": [
+          "sports-fitness"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "fc8f1162901a4e38b506fe1ab229f296",
+        "title": "Bowling Ball",
+        "author": "MSerdar Tekin",
+        "license": "CC Attribution",
+        "faceCount": 8976,
+        "vertexCount": 4523,
+        "assetUrl": "https://sketchfab.com/3d-models/none-fc8f1162901a4e38b506fe1ab229f296",
+        "embedUrl": "https://sketchfab.com/models/fc8f1162901a4e38b506fe1ab229f296/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/bowling_ball.jpg",
+        "studioFallbackImage": "assets/models/bowling_ball.jpg"
+      }
+    },
+    "gold_trophy": {
+      "id": "gold_trophy",
+      "label": "Trophy Cup",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Sports",
+        "subcategory": "Championships",
+        "object_type": "sports_equipment",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "trophy",
+          "champion",
+          "championship",
+          "sports",
+          "award"
+        ],
+        "source_tags": [
+          "medieval",
+          "trophy",
+          "cup"
+        ],
+        "source_categories": [
+          "architecture",
+          "furniture-home"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "b4d505d55f404fef9f2e2afc475804a8",
+        "title": "Gold Trophy",
+        "author": "urbanmasque",
+        "license": "CC Attribution",
+        "faceCount": 77600,
+        "vertexCount": 38798,
+        "assetUrl": "https://sketchfab.com/3d-models/none-b4d505d55f404fef9f2e2afc475804a8",
+        "embedUrl": "https://sketchfab.com/models/b4d505d55f404fef9f2e2afc475804a8/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/gold_trophy.jpg",
+        "studioFallbackImage": "assets/models/gold_trophy.jpg"
+      }
+    },
     "american_flag": {
       "id": "american_flag",
       "label": "American Flag",
@@ -1255,13 +1798,11 @@
         "object_type": "emblem_symbol",
         "puzzle_complexity": "medium",
         "word_tags": [
-          "flag",
           "american flag",
+          "flag",
           "usa",
           "veterans",
-          "military",
-          "patriotic",
-          "stars and stripes"
+          "patriotic"
         ],
         "source_tags": [
           "and",
@@ -1297,129 +1838,137 @@
         "studioFallbackImage": "assets/items/american_flag.jpg"
       }
     },
-    "texas_flag": {
-      "id": "texas_flag",
-      "label": "Texas Flag",
+    "bald_eagle": {
+      "id": "bald_eagle",
+      "label": "Bald Eagle",
       "meta": {
         "domain": "Logos & Symbols",
         "category": "Flags & Emblems",
-        "subcategory": "State Symbols",
+        "subcategory": "National Symbols",
         "object_type": "emblem_symbol",
-        "puzzle_complexity": "simple",
-        "word_tags": [
-          "texas",
-          "lone star",
-          "state flag",
-          "hometown",
-          "emblem",
-          "banner",
-          "aggieland"
-        ],
-        "source_tags": [],
-        "source_categories": []
-      },
-      "model3d": {
-        "platform": "Nano Banana Fallback",
-        "status": "nano_banana_fallback",
-        "uid": "",
-        "title": "Texas Flag (Generate via Nano Banana → Image-to-3D)",
-        "author": "Study Studio Render",
-        "license": "Internal / Custom",
-        "faceCount": null,
-        "vertexCount": null,
-        "assetUrl": "",
-        "embedUrl": "",
-        "thumbnailLocal": "assets/items/texas_flag.jpg",
-        "studioFallbackImage": "assets/items/texas_flag.jpg"
-      }
-    },
-    "bluebonnet": {
-      "id": "bluebonnet",
-      "label": "Bluebonnet",
-      "meta": {
-        "domain": "Animals & Nature",
-        "category": "Flowers & Trees",
-        "subcategory": "State & Wildflowers",
-        "object_type": "botanical",
-        "puzzle_complexity": "medium",
-        "word_tags": [
-          "bluebonnet",
-          "texas",
-          "wildflower",
-          "flower",
-          "spring",
-          "state flower",
-          "lupine"
-        ],
-        "source_tags": [],
-        "source_categories": []
-      },
-      "model3d": {
-        "platform": "Nano Banana Fallback",
-        "status": "nano_banana_fallback",
-        "uid": "",
-        "title": "Bluebonnet (Generate via Nano Banana → Image-to-3D)",
-        "author": "Study Studio Render",
-        "license": "Internal / Custom",
-        "faceCount": null,
-        "vertexCount": null,
-        "assetUrl": "",
-        "embedUrl": "",
-        "thumbnailLocal": "assets/items/bluebonnet.jpg",
-        "studioFallbackImage": "assets/items/bluebonnet.jpg"
-      }
-    },
-    "acoustic_guitar": {
-      "id": "acoustic_guitar",
-      "label": "Acoustic Guitar",
-      "meta": {
-        "domain": "Meaningful Objects",
-        "category": "Hobbies & Keepsakes",
-        "subcategory": "Music & Instruments",
-        "object_type": "musical_instrument",
         "puzzle_complexity": "complex",
         "word_tags": [
-          "guitar",
-          "acoustic",
-          "music",
-          "instrument",
-          "country",
-          "piano",
-          "violin",
-          "banjo"
+          "eagle",
+          "bald eagle",
+          "america",
+          "emblem",
+          "patriotic",
+          "bird"
         ],
         "source_tags": [
-          "music",
-          "guitar",
-          "musical",
-          "musician",
-          "blender3dmodel",
-          "musical-instrument",
-          "pbr-texturing",
-          "substancepainter",
-          "blender",
-          "pbr",
-          "blender3d",
-          "guitar-acoustic"
+          "flying",
+          "bird",
+          "eagle",
+          "wings",
+          "beak",
+          "bald",
+          "fly"
         ],
         "source_categories": [
-          "fashion-style",
-          "music"
+          "animals-pets"
         ]
       },
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "eabea9d09348419a810c154fab584f3d",
-        "title": "guitar acoustic",
-        "author": "Kyyy_24",
+        "uid": "9f25e7c83840435396225970ba47b75e",
+        "title": "Free Eagle",
+        "author": "Filip",
         "license": "CC Attribution",
-        "faceCount": 61180,
-        "vertexCount": 31360,
-        "assetUrl": "https://sketchfab.com/3d-models/none-eabea9d09348419a810c154fab584f3d",
-        "embedUrl": "https://sketchfab.com/models/eabea9d09348419a810c154fab584f3d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/acoustic_guitar.jpg",
-        "studioFallbackImage": "assets/items/acoustic_guitar.jpg"
+        "faceCount": 144844,
+        "vertexCount": 72828,
+        "assetUrl": "https://sketchfab.com/3d-models/none-9f25e7c83840435396225970ba47b75e",
+        "embedUrl": "https://sketchfab.com/models/9f25e7c83840435396225970ba47b75e/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/bald_eagle.jpg",
+        "studioFallbackImage": "assets/models/bald_eagle.jpg"
+      }
+    },
+    "cowboy_hat": {
+      "id": "cowboy_hat",
+      "label": "Cowboy Hat",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Flags & Emblems",
+        "subcategory": "Texas Heritage",
+        "object_type": "emblem_symbol",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "cowboy hat",
+          "texas",
+          "western",
+          "ranch",
+          "rodeo",
+          "emblem"
+        ],
+        "source_tags": [
+          "hat",
+          "leather",
+          "cowboy",
+          "rodeo",
+          "noai"
+        ],
+        "source_categories": [
+          "fashion-style"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "e72d01dd310a4e3ea7ffbe2e9a74b9d9",
+        "title": "Leather cowboy hat",
+        "author": "weedlog",
+        "license": "CC Attribution",
+        "faceCount": 38846,
+        "vertexCount": 19514,
+        "assetUrl": "https://sketchfab.com/3d-models/none-e72d01dd310a4e3ea7ffbe2e9a74b9d9",
+        "embedUrl": "https://sketchfab.com/models/e72d01dd310a4e3ea7ffbe2e9a74b9d9/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/cowboy_hat.jpg",
+        "studioFallbackImage": "assets/models/cowboy_hat.jpg"
+      }
+    },
+    "cowboy_boot": {
+      "id": "cowboy_boot",
+      "label": "Cowboy Boot",
+      "meta": {
+        "domain": "Logos & Symbols",
+        "category": "Flags & Emblems",
+        "subcategory": "Texas Heritage",
+        "object_type": "emblem_symbol",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "cowboy boot",
+          "boots",
+          "texas",
+          "western",
+          "ranch",
+          "leather"
+        ],
+        "source_tags": [
+          "shoe",
+          "leather",
+          "boot",
+          "realistic",
+          "scanned",
+          "photogrammetry",
+          "cowboy-boots"
+        ],
+        "source_categories": [
+          "fashion-style"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "721c087c5d274b7ab3f4153ef991c3d7",
+        "title": "Old Cowboy Boot",
+        "author": "telziel",
+        "license": "CC Attribution",
+        "faceCount": 57184,
+        "vertexCount": 28594,
+        "assetUrl": "https://sketchfab.com/3d-models/none-721c087c5d274b7ab3f4153ef991c3d7",
+        "embedUrl": "https://sketchfab.com/models/721c087c5d274b7ab3f4153ef991c3d7/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/cowboy_boot.jpg",
+        "studioFallbackImage": "assets/models/cowboy_boot.jpg"
       }
     },
     "vintage_camera": {
@@ -1428,17 +1977,15 @@
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Hobbies & Keepsakes",
-        "subcategory": "Crafts & Photography",
+        "subcategory": "Photography",
         "object_type": "everyday_object",
         "puzzle_complexity": "medium",
         "word_tags": [
           "camera",
           "photography",
-          "photos",
           "film",
-          "kodak",
-          "leica",
           "vintage",
+          "photos",
           "memories"
         ],
         "source_tags": [
@@ -1474,13 +2021,239 @@
         "studioFallbackImage": "assets/items/vintage_camera.jpg"
       }
     },
+    "acoustic_guitar": {
+      "id": "acoustic_guitar",
+      "label": "Acoustic Guitar",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Music",
+        "object_type": "musical_instrument",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "guitar",
+          "acoustic",
+          "music",
+          "country",
+          "instrument"
+        ],
+        "source_tags": [
+          "music",
+          "guitar",
+          "musical",
+          "musician",
+          "blender3dmodel",
+          "musical-instrument",
+          "pbr-texturing",
+          "substancepainter",
+          "blender",
+          "pbr",
+          "blender3d",
+          "guitar-acoustic"
+        ],
+        "source_categories": [
+          "fashion-style",
+          "music"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "eabea9d09348419a810c154fab584f3d",
+        "title": "guitar acoustic",
+        "author": "Kyyy_24",
+        "license": "CC Attribution",
+        "faceCount": 61180,
+        "vertexCount": 31360,
+        "assetUrl": "https://sketchfab.com/3d-models/none-eabea9d09348419a810c154fab584f3d",
+        "embedUrl": "https://sketchfab.com/models/eabea9d09348419a810c154fab584f3d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/acoustic_guitar.jpg",
+        "studioFallbackImage": "assets/items/acoustic_guitar.jpg"
+      }
+    },
+    "ukulele": {
+      "id": "ukulele",
+      "label": "Ukulele",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Music",
+        "object_type": "musical_instrument",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "ukulele",
+          "guitar",
+          "music",
+          "hawaii",
+          "instrument"
+        ],
+        "source_tags": [
+          "instrument",
+          "wood",
+          "prop",
+          "guitar",
+          "ukulele",
+          "music"
+        ],
+        "source_categories": [
+          "props",
+          "instrument"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "Ukulele_01",
+        "title": "Ukulele 01",
+        "author": "Joseph Burgan",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/Ukulele_01",
+        "embedUrl": "https://sketchfab.com/models/b8845376c89f48bca2e46b08411e0a9f/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/ukulele.png",
+        "studioFallbackImage": "assets/models/ukulele.png"
+      }
+    },
+    "violin": {
+      "id": "violin",
+      "label": "Violin",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Music",
+        "object_type": "musical_instrument",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "violin",
+          "fiddle",
+          "music",
+          "classical",
+          "instrument"
+        ],
+        "source_tags": [
+          "music",
+          "violin",
+          "prop",
+          "orchestra",
+          "realistic"
+        ],
+        "source_categories": [
+          "cultural-heritage-history",
+          "music"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "051c3db9337c412e947887477a28bb27",
+        "title": "Heirloom Violin",
+        "author": "Queen Rose",
+        "license": "CC Attribution",
+        "faceCount": 42390,
+        "vertexCount": 21623,
+        "assetUrl": "https://sketchfab.com/3d-models/none-051c3db9337c412e947887477a28bb27",
+        "embedUrl": "https://sketchfab.com/models/051c3db9337c412e947887477a28bb27/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/violin.jpg",
+        "studioFallbackImage": "assets/models/violin.jpg"
+      }
+    },
+    "grand_piano": {
+      "id": "grand_piano",
+      "label": "Piano",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Music",
+        "object_type": "musical_instrument",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "piano",
+          "grand piano",
+          "music",
+          "keys",
+          "instrument"
+        ],
+        "source_tags": [
+          "music",
+          "instrument",
+          "bench",
+          "realistic",
+          "grandpiano",
+          "musi",
+          "substancepainter",
+          "substance"
+        ],
+        "source_categories": [
+          "furniture-home",
+          "music"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "159b0bd1ef114b32888d9d39885cac68",
+        "title": "Grand Piano",
+        "author": "Amatsukast",
+        "license": "CC Attribution-NonCommercial-ShareAlike",
+        "faceCount": 141831,
+        "vertexCount": 74391,
+        "assetUrl": "https://sketchfab.com/3d-models/none-159b0bd1ef114b32888d9d39885cac68",
+        "embedUrl": "https://sketchfab.com/models/159b0bd1ef114b32888d9d39885cac68/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/grand_piano.jpg",
+        "studioFallbackImage": "assets/models/grand_piano.jpg"
+      }
+    },
+    "brass_trumpet": {
+      "id": "brass_trumpet",
+      "label": "Trumpet",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Music",
+        "object_type": "musical_instrument",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "trumpet",
+          "horn",
+          "band",
+          "brass",
+          "jazz",
+          "music"
+        ],
+        "source_tags": [
+          "music",
+          "quixel",
+          "trumpet",
+          "brass",
+          "pbr"
+        ],
+        "source_categories": [
+          "music"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "cddac786890f4421b452bd495b9ba5e1",
+        "title": "Trumpet Quixel",
+        "author": "Noah Hahn",
+        "license": "CC Attribution",
+        "faceCount": 17082,
+        "vertexCount": 17821,
+        "assetUrl": "https://sketchfab.com/3d-models/none-cddac786890f4421b452bd495b9ba5e1",
+        "embedUrl": "https://sketchfab.com/models/cddac786890f4421b452bd495b9ba5e1/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/brass_trumpet.jpg",
+        "studioFallbackImage": "assets/models/brass_trumpet.jpg"
+      }
+    },
     "sewing_machine": {
       "id": "sewing_machine",
       "label": "Sewing Machine",
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Hobbies & Keepsakes",
-        "subcategory": "Sewing & Home Keepsakes",
+        "subcategory": "Crafts",
         "object_type": "everyday_object",
         "puzzle_complexity": "medium",
         "word_tags": [
@@ -1488,10 +2261,7 @@
           "sewing machine",
           "singer",
           "quilting",
-          "knitting",
-          "crafts",
-          "fabric",
-          "needlework"
+          "crafts"
         ],
         "source_tags": [
           "cloth",
@@ -1527,24 +2297,309 @@
         "studioFallbackImage": "assets/items/sewing_machine.jpg"
       }
     },
-    "fishing_rod": {
-      "id": "fishing_rod",
-      "label": "Fishing Gear",
+    "pocket_watch": {
+      "id": "pocket_watch",
+      "label": "Pocket Watch",
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Hobbies & Keepsakes",
-        "subcategory": "Fishing & Outdoors",
+        "subcategory": "Jewelry & Keepsakes",
+        "object_type": "keepsake_jewelry",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "pocket watch",
+          "watch",
+          "jewelry",
+          "heirloom",
+          "brass",
+          "keepsake"
+        ],
+        "source_tags": [
+          "vintage",
+          "watch",
+          "time",
+          "gold",
+          "antique",
+          "pocket watch",
+          "timepiece",
+          "ornate",
+          "watchface",
+          "round",
+          "minute hand",
+          "old-fashioned",
+          "mechanical",
+          "numerals"
+        ],
+        "source_categories": [
+          "props"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "vintage_pocket_watch",
+        "title": "Vintage Pocket Watch",
+        "author": "Tal Swicegood",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/vintage_pocket_watch",
+        "embedUrl": "https://sketchfab.com/models/0d6052aae54e4c1c878a67b868672018/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/pocket_watch.png",
+        "studioFallbackImage": "assets/items/pocket_watch.jpg"
+      }
+    },
+    "alarm_clock": {
+      "id": "alarm_clock",
+      "label": "Alarm Clock",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Home Keepsakes",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "alarm clock",
+          "clock",
+          "bell",
+          "vintage",
+          "home"
+        ],
+        "source_tags": [
+          "clock",
+          "time",
+          "alarm",
+          "bedside",
+          "old",
+          "90s",
+          "watch",
+          "blue",
+          "aqua"
+        ],
+        "source_categories": [
+          "props",
+          "decorative",
+          "rigged"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "alarm_clock_01",
+        "title": "Alarm Clock 01",
+        "author": "Yann Kervran, James Ray Cock",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/alarm_clock_01",
+        "embedUrl": "https://sketchfab.com/models/523c6bfc0d794ba9b4da4cbfcaa182c2/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/alarm_clock.png",
+        "studioFallbackImage": "assets/models/alarm_clock.png"
+      }
+    },
+    "mantel_clock": {
+      "id": "mantel_clock",
+      "label": "Mantel Clock",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Home Keepsakes",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "mantel clock",
+          "grandfather clock",
+          "clock",
+          "antique",
+          "wood"
+        ],
+        "source_tags": [
+          "vintage",
+          "antique",
+          "old",
+          "clock",
+          "time",
+          "wooden",
+          "shelf",
+          "mantel",
+          "fireplace",
+          "ornate"
+        ],
+        "source_categories": [
+          "decorative",
+          "appliances",
+          "rigged"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "mantel_clock_01",
+        "title": "Mantel Clock 01",
+        "author": "Yann Kervran, Rico Cilliers",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/mantel_clock_01",
+        "embedUrl": "https://sketchfab.com/models/5e4c32a4739b4f1d903fe9bc6d6f7e27/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/mantel_clock.png",
+        "studioFallbackImage": "assets/models/mantel_clock.png"
+      }
+    },
+    "vintage_radio": {
+      "id": "vintage_radio",
+      "label": "Vintage Radio",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Electronics & Music",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "radio",
+          "vintage radio",
+          "music",
+          "broadcast",
+          "antique"
+        ],
+        "source_tags": [
+          "military",
+          "army",
+          "communications",
+          "frequency dial",
+          "field radio",
+          "radio",
+          "ww2",
+          "telegraph",
+          "handset",
+          "microphone"
+        ],
+        "source_categories": [
+          "appliances",
+          "electronics",
+          "collection: project_lighthouse"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "vintage_radio_transceiver",
+        "title": "Vintage Radio Transceiver",
+        "author": "Mateusz Sadek",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/vintage_radio_transceiver",
+        "embedUrl": "https://sketchfab.com/models/a3c888aed8424954b8e93980cd107fc6/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/vintage_radio.png",
+        "studioFallbackImage": "assets/models/vintage_radio.png"
+      }
+    },
+    "record_player": {
+      "id": "record_player",
+      "label": "Record Player",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Electronics & Music",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "record player",
+          "vinyl",
+          "turntable",
+          "gramophone",
+          "music"
+        ],
+        "source_tags": [
+          "gramophone",
+          "wooden",
+          "musical",
+          "vintage",
+          "antique",
+          "record",
+          "manual",
+          "phonograph",
+          "record-player",
+          "1890s",
+          "record_player",
+          "music_player"
+        ],
+        "source_categories": []
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "d761d0a2b9054fc082df5b04541b5432",
+        "title": "1890s Antique Manual Gramophones",
+        "author": "Mad_Lobster_Workshop",
+        "license": "CC Attribution",
+        "faceCount": 36556,
+        "vertexCount": 18812,
+        "assetUrl": "https://sketchfab.com/3d-models/none-d761d0a2b9054fc082df5b04541b5432",
+        "embedUrl": "https://sketchfab.com/models/d761d0a2b9054fc082df5b04541b5432/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/record_player.jpg",
+        "studioFallbackImage": "assets/models/record_player.jpg"
+      }
+    },
+    "typewriter": {
+      "id": "typewriter",
+      "label": "Typewriter",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Office & Writing",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "typewriter",
+          "writing",
+          "vintage",
+          "office",
+          "keys"
+        ],
+        "source_tags": [
+          "vintage",
+          "german",
+          "typewriter",
+          "pbr"
+        ],
+        "source_categories": [
+          "cultural-heritage-history",
+          "furniture-home"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "4954fbf220d748ecbd82005f31d29f15",
+        "title": "Typewriter",
+        "author": "landout",
+        "license": "CC Attribution",
+        "faceCount": 6556,
+        "vertexCount": 3617,
+        "assetUrl": "https://sketchfab.com/3d-models/none-4954fbf220d748ecbd82005f31d29f15",
+        "embedUrl": "https://sketchfab.com/models/4954fbf220d748ecbd82005f31d29f15/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/typewriter.jpg",
+        "studioFallbackImage": "assets/models/typewriter.jpg"
+      }
+    },
+    "fishing_rod": {
+      "id": "fishing_rod",
+      "label": "Fishing Rod",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Outdoors",
         "object_type": "everyday_object",
         "puzzle_complexity": "complex",
         "word_tags": [
           "fishing",
           "fishing rod",
           "reel",
-          "tackle box",
+          "tackle",
           "lake",
-          "river",
-          "outdoors",
-          "bass"
+          "outdoors"
         ],
         "source_tags": [
           "fish",
@@ -1574,57 +2629,292 @@
         "studioFallbackImage": "assets/items/fishing_rod.jpg"
       }
     },
-    "pocket_watch": {
-      "id": "pocket_watch",
-      "label": "Pocket Watch",
+    "chess_set": {
+      "id": "chess_set",
+      "label": "Chess Set",
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Hobbies & Keepsakes",
-        "subcategory": "Watches & Jewelry",
-        "object_type": "keepsake_jewelry",
-        "puzzle_complexity": "simple",
+        "subcategory": "Games & Books",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
         "word_tags": [
-          "watch",
-          "pocket watch",
-          "jewelry",
-          "ring",
-          "necklace",
-          "heirloom",
-          "keepsake",
-          "clock"
+          "chess",
+          "board game",
+          "wood",
+          "cards",
+          "hobby"
         ],
         "source_tags": [
-          "clock",
-          "prop",
+          "boardgame",
+          "game",
+          "old",
+          "decor",
+          "home",
           "vintage",
           "antique",
-          "pocketwatch",
-          "blender",
-          "pbr",
-          "lowpoly",
-          "hardsurface",
-          "gameasset",
-          "watch",
-          "gameready"
+          "tabletop",
+          "display piece",
+          "ornamental",
+          "elegant"
         ],
         "source_categories": [
-          "cultural-heritage-history",
-          "fashion-style"
+          "decorative",
+          "props"
         ]
       },
       "model3d": {
-        "platform": "Sketchfab (Downloadable)",
+        "platform": "Poly Haven (CC0)",
         "status": "verified_3d",
-        "uid": "0d6052aae54e4c1c878a67b868672018",
-        "title": "Vintage Pocket Watch",
-        "author": "Mune",
-        "license": "CC Attribution",
-        "faceCount": 23833,
-        "vertexCount": 15309,
-        "assetUrl": "https://sketchfab.com/3d-models/none-0d6052aae54e4c1c878a67b868672018",
-        "embedUrl": "https://sketchfab.com/models/0d6052aae54e4c1c878a67b868672018/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/pocket_watch.jpg",
-        "studioFallbackImage": "assets/items/pocket_watch.jpg"
+        "uid": "chess_set",
+        "title": "Chess Set",
+        "author": "Riley Queen",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/chess_set",
+        "embedUrl": "https://sketchfab.com/models/90151fb0fb294e56b45e52b001a884db/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/chess_set.png",
+        "studioFallbackImage": "assets/models/chess_set.png"
+      }
+    },
+    "binoculars": {
+      "id": "binoculars",
+      "label": "Binoculars",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Outdoors",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "binoculars",
+          "birdwatching",
+          "hiking",
+          "outdoors",
+          "travel"
+        ],
+        "source_tags": [
+          "leather",
+          "strap",
+          "vintage",
+          "antique",
+          "optical"
+        ],
+        "source_categories": [
+          "collection: project_lighthouse",
+          "props",
+          "tools"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "binoculars",
+        "title": "Binoculars",
+        "author": "Derek Wight",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/binoculars",
+        "embedUrl": "https://sketchfab.com/models/2f0834bae0a34394aca0cf81632243cc/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/binoculars.png",
+        "studioFallbackImage": "assets/models/binoculars.png"
+      }
+    },
+    "oil_lantern": {
+      "id": "oil_lantern",
+      "label": "Vintage Lantern",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Outdoors",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "lantern",
+          "camping",
+          "antique",
+          "light",
+          "porch"
+        ],
+        "source_tags": [
+          "prop",
+          "metal",
+          "glass",
+          "lantern",
+          "antique",
+          "vintage",
+          "hurricane",
+          "lamp",
+          "bronze",
+          "oldfashioned",
+          "brass",
+          "copper"
+        ],
+        "source_categories": [
+          "props",
+          "lighting"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "Lantern_01",
+        "title": "Lantern 01",
+        "author": "Rajil Jose Macatangay",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/Lantern_01",
+        "embedUrl": "https://sketchfab.com/models/b56e56b3ec9a4f51943729c68517c87a/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/oil_lantern.png",
+        "studioFallbackImage": "assets/models/oil_lantern.png"
+      }
+    },
+    "classic_books": {
+      "id": "classic_books",
+      "label": "Classic Books",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Games & Books",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "books",
+          "reading",
+          "library",
+          "bible",
+          "encyclopedia",
+          "study"
+        ],
+        "source_tags": [
+          "bookshelf",
+          "books",
+          "library",
+          "reading",
+          "encyclopedia",
+          "set"
+        ],
+        "source_categories": [
+          "props",
+          "decorative",
+          "books"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "book_encyclopedia_set_01",
+        "title": "Book Encyclopedia Set 01",
+        "author": "John Malcolm",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/book_encyclopedia_set_01",
+        "embedUrl": "https://sketchfab.com/models/a7e1164cca004a65ab53ce0e8553586c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/classic_books.png",
+        "studioFallbackImage": "assets/models/classic_books.png"
+      }
+    },
+    "ceramic_vase": {
+      "id": "ceramic_vase",
+      "label": "Antique Vase",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Home Keepsakes",
+        "object_type": "keepsake_jewelry",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "vase",
+          "ceramic",
+          "pottery",
+          "antique",
+          "home",
+          "flowers"
+        ],
+        "source_tags": [
+          "vintage",
+          "antique",
+          "pot",
+          "fancy",
+          "pattern",
+          "vase"
+        ],
+        "source_categories": [
+          "decorative",
+          "containers",
+          "vases"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "antique_ceramic_vase_01",
+        "title": "Antique Ceramic Vase 01",
+        "author": "James Ray Cock",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/antique_ceramic_vase_01",
+        "embedUrl": "https://sketchfab.com/models/76a3f7bf75d049458dfaa48aa342e0b8/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/ceramic_vase.png",
+        "studioFallbackImage": "assets/models/ceramic_vase.png"
+      }
+    },
+    "rocking_chair": {
+      "id": "rocking_chair",
+      "label": "Rocking Chair",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Hobbies & Keepsakes",
+        "subcategory": "Home Keepsakes",
+        "object_type": "everyday_object",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "rocking chair",
+          "porch",
+          "wood",
+          "home",
+          "family",
+          "furniture"
+        ],
+        "source_tags": [
+          "chair",
+          "vintage",
+          "prop",
+          "wood",
+          "furniture",
+          "rocking chair",
+          "rocking",
+          "decorative",
+          "curved legs",
+          "traditional",
+          "solid wood",
+          "armrest",
+          "slatted backrest",
+          "antique style"
+        ],
+        "source_categories": [
+          "furniture",
+          "seating"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "Rockingchair_01",
+        "title": "Rockingchair 01",
+        "author": "Jorge Camacho",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/Rockingchair_01",
+        "embedUrl": "https://sketchfab.com/models/ad9874cd2d734e64ba2b13cef46279b6/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/rocking_chair.png",
+        "studioFallbackImage": "assets/models/rocking_chair.png"
       }
     },
     "pickup_truck": {
@@ -1633,19 +2923,17 @@
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Vehicles",
-        "subcategory": "Pickup Trucks",
+        "subcategory": "Trucks",
         "object_type": "vehicle",
         "puzzle_complexity": "complex",
         "word_tags": [
-          "truck",
           "pickup",
-          "pickup truck",
-          "ford",
+          "truck",
           "chevy",
-          "chevrolet",
+          "ford",
           "dodge",
           "vintage",
-          "classic"
+          "1963"
         ],
         "source_tags": [
           "wheel",
@@ -1681,9 +2969,9 @@
         "studioFallbackImage": "assets/items/pickup_truck.jpg"
       }
     },
-    "classic_car": {
-      "id": "classic_car",
-      "label": "Classic Car",
+    "classic_mustang": {
+      "id": "classic_mustang",
+      "label": "1965 Mustang",
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Vehicles",
@@ -1691,16 +2979,99 @@
         "object_type": "vehicle",
         "puzzle_complexity": "complex",
         "word_tags": [
-          "car",
-          "classic car",
-          "convertible",
           "mustang",
-          "chevrolet",
           "ford",
-          "buick",
-          "cadillac",
+          "convertible",
+          "classic car",
+          "1965",
+          "muscle car"
+        ],
+        "source_tags": [
+          "autodesk",
+          "ford",
+          "cars",
+          "adobe",
+          "photoshopcc",
+          "autodeskmaya",
+          "3d-model",
+          "fordmustang",
+          "fordmodelt",
+          "autodesk-maya",
+          "adobephotoshop",
+          "ford-mustang"
+        ],
+        "source_categories": [
+          "cars-vehicles"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "05f2a294087541ab82f681136d134344",
+        "title": "1965 Ford Mustang Convertible",
+        "author": "Kristian LaGrange",
+        "license": "CC Attribution",
+        "faceCount": 111817,
+        "vertexCount": 65666,
+        "assetUrl": "https://sketchfab.com/3d-models/none-05f2a294087541ab82f681136d134344",
+        "embedUrl": "https://sketchfab.com/models/05f2a294087541ab82f681136d134344/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/classic_mustang.jpg",
+        "studioFallbackImage": "assets/models/classic_mustang.jpg"
+      }
+    },
+    "classic_chevy": {
+      "id": "classic_chevy",
+      "label": "1957 Chevy",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Vehicles",
+        "subcategory": "Classic Cars",
+        "object_type": "vehicle",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "chevy",
+          "chevrolet",
+          "bel air",
+          "1957",
+          "classic car",
+          "vintage"
+        ],
+        "source_tags": [],
+        "source_categories": [
+          "cars-vehicles"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "8437671af0374b12b2e7fd9478d13b85",
+        "title": "1957 Chevrolet Bel Air",
+        "author": "DisneyCars",
+        "license": "CC Attribution",
+        "faceCount": 19388,
+        "vertexCount": 12224,
+        "assetUrl": "https://sketchfab.com/3d-models/none-8437671af0374b12b2e7fd9478d13b85",
+        "embedUrl": "https://sketchfab.com/models/8437671af0374b12b2e7fd9478d13b85/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/classic_chevy.jpg",
+        "studioFallbackImage": "assets/models/classic_chevy.jpg"
+      }
+    },
+    "classic_car": {
+      "id": "classic_car",
+      "label": "1960 Sedan",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Vehicles",
+        "subcategory": "Classic Cars",
+        "object_type": "vehicle",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "chrysler",
           "sedan",
-          "auto"
+          "classic car",
+          "1960",
+          "vintage",
+          "cruiser"
         ],
         "source_tags": [
           "vehicles",
@@ -1747,10 +3118,8 @@
         "word_tags": [
           "motorcycle",
           "harley",
-          "bike",
           "cruiser",
-          "motorbike",
-          "indian",
+          "bike",
           "riding"
         ],
         "source_tags": [
@@ -1784,18 +3153,15 @@
       "meta": {
         "domain": "Meaningful Objects",
         "category": "Vehicles",
-        "subcategory": "Tractors & Farm",
+        "subcategory": "Farm Vehicles",
         "object_type": "vehicle",
         "puzzle_complexity": "complex",
         "word_tags": [
           "tractor",
-          "john deere",
           "farm",
+          "john deere",
           "ranch",
-          "farming",
-          "agriculture",
-          "country",
-          "machinery"
+          "agriculture"
         ],
         "source_tags": [
           "vehicles",
@@ -1829,25 +3195,120 @@
         "studioFallbackImage": "assets/items/vintage_tractor.jpg"
       }
     },
+    "steam_train": {
+      "id": "steam_train",
+      "label": "Steam Train",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Vehicles",
+        "subcategory": "Trains & Planes",
+        "object_type": "vehicle",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "train",
+          "locomotive",
+          "steam train",
+          "railroad",
+          "travel"
+        ],
+        "source_tags": [
+          "train",
+          "rails",
+          "rail",
+          "railroad",
+          "locomotive",
+          "wwi",
+          "trench",
+          "railway",
+          "loco",
+          "engine",
+          "ww1",
+          "alcohol"
+        ],
+        "source_categories": [
+          "cars-vehicles",
+          "weapons-military"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "4579db0196964cca89d322bfb930f67d",
+        "title": "WWI Trench Locomotive",
+        "author": "Ashley Aslett",
+        "license": "CC Attribution",
+        "faceCount": 44970,
+        "vertexCount": 24720,
+        "assetUrl": "https://sketchfab.com/3d-models/none-4579db0196964cca89d322bfb930f67d",
+        "embedUrl": "https://sketchfab.com/models/4579db0196964cca89d322bfb930f67d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/steam_train.jpg",
+        "studioFallbackImage": "assets/models/steam_train.jpg"
+      }
+    },
+    "prop_plane": {
+      "id": "prop_plane",
+      "label": "Classic Airplane",
+      "meta": {
+        "domain": "Meaningful Objects",
+        "category": "Vehicles",
+        "subcategory": "Trains & Planes",
+        "object_type": "vehicle",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "airplane",
+          "plane",
+          "propeller",
+          "aviation",
+          "flying"
+        ],
+        "source_tags": [
+          "biplane",
+          "airplane",
+          "fighter",
+          "vintage",
+          "retro",
+          "wwii",
+          "nostalgia",
+          "planes",
+          "propeller",
+          "ai",
+          "military",
+          "createdwithai"
+        ],
+        "source_categories": [
+          "cars-vehicles",
+          "science-technology"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "788b53a288c04d55b213945f3b1f8830",
+        "title": "A 1940 style airplane",
+        "author": "Joe_Bou_Khalil",
+        "license": "CC Attribution",
+        "faceCount": 9998,
+        "vertexCount": 5002,
+        "assetUrl": "https://sketchfab.com/3d-models/none-788b53a288c04d55b213945f3b1f8830",
+        "embedUrl": "https://sketchfab.com/models/788b53a288c04d55b213945f3b1f8830/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/prop_plane.jpg",
+        "studioFallbackImage": "assets/models/prop_plane.jpg"
+      }
+    },
     "golden_retriever": {
       "id": "golden_retriever",
-      "label": "Dog",
+      "label": "Golden Retriever",
       "meta": {
         "domain": "Animals & Nature",
-        "category": "Pets & Animals",
+        "category": "Pets",
         "subcategory": "Dogs",
         "object_type": "animal_pet",
         "puzzle_complexity": "medium",
         "word_tags": [
           "dog",
-          "puppy",
           "golden retriever",
-          "labrador",
-          "beagle",
-          "poodle",
-          "pet",
-          "collie",
-          "shepherd"
+          "puppy",
+          "pet"
         ],
         "source_tags": [
           "dog",
@@ -1874,24 +3335,155 @@
         "studioFallbackImage": "assets/items/golden_retriever.jpg"
       }
     },
-    "tabby_cat": {
-      "id": "tabby_cat",
-      "label": "Cat",
+    "labrador": {
+      "id": "labrador",
+      "label": "Labrador Dog",
       "meta": {
         "domain": "Animals & Nature",
-        "category": "Pets & Animals",
+        "category": "Pets",
+        "subcategory": "Dogs",
+        "object_type": "animal_pet",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "dog",
+          "labrador",
+          "lab",
+          "pet"
+        ],
+        "source_tags": [
+          "dog",
+          "labrador",
+          "labradorretriever"
+        ],
+        "source_categories": [
+          "animals-pets"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "1f56cfbab07e4fe49b5d9e521c82073a",
+        "title": "Labrador Dog",
+        "author": "kenchoo",
+        "license": "CC Attribution",
+        "faceCount": 52772,
+        "vertexCount": 26925,
+        "assetUrl": "https://sketchfab.com/3d-models/none-1f56cfbab07e4fe49b5d9e521c82073a",
+        "embedUrl": "https://sketchfab.com/models/1f56cfbab07e4fe49b5d9e521c82073a/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/labrador.jpg",
+        "studioFallbackImage": "assets/models/labrador.jpg"
+      }
+    },
+    "german_shepherd": {
+      "id": "german_shepherd",
+      "label": "German Shepherd",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Pets",
+        "subcategory": "Dogs",
+        "object_type": "animal_pet",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "dog",
+          "german shepherd",
+          "shepherd",
+          "pet"
+        ],
+        "source_tags": [
+          "dog",
+          "animals",
+          "hound",
+          "puppy",
+          "pup",
+          "canine",
+          "dogs",
+          "downloadable",
+          "downloadfree",
+          "downloadable-model"
+        ],
+        "source_categories": [
+          "animals-pets",
+          "characters-creatures"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "62b04b0d87ba40c9ab826e0534061c59",
+        "title": "German Shepherd Rig",
+        "author": "Puppies4life",
+        "license": "CC Attribution",
+        "faceCount": 17913,
+        "vertexCount": 10433,
+        "assetUrl": "https://sketchfab.com/3d-models/none-62b04b0d87ba40c9ab826e0534061c59",
+        "embedUrl": "https://sketchfab.com/models/62b04b0d87ba40c9ab826e0534061c59/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/german_shepherd.jpg",
+        "studioFallbackImage": "assets/models/german_shepherd.jpg"
+      }
+    },
+    "sleeping_cat": {
+      "id": "sleeping_cat",
+      "label": "Sleeping Cat",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Pets",
         "subcategory": "Cats",
         "object_type": "animal_pet",
         "puzzle_complexity": "medium",
         "word_tags": [
           "cat",
-          "kitten",
           "tabby",
+          "kitten",
+          "sleeping cat",
+          "pet"
+        ],
+        "source_tags": [
+          "room",
+          "cat",
+          "cute",
+          "bed",
+          "bedroom",
+          "lidar",
           "pet",
+          "sleep",
+          "sleeping",
+          "fat",
+          "cats",
+          "realistic"
+        ],
+        "source_categories": [
+          "Animals & Pets"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "ae07a741be6944e8ba5e2657069d3aaf",
+        "title": "Sleeping Cat On The Bed 1 - 3D scan",
+        "author": "Alben Tan",
+        "license": "CC Attribution",
+        "faceCount": 31139,
+        "vertexCount": 16032,
+        "assetUrl": "https://sketchfab.com/3d-models/sleeping-cat-on-the-bed-1-3d-scan-ae07a741be6944e8ba5e2657069d3aaf",
+        "embedUrl": "https://sketchfab.com/models/ae07a741be6944e8ba5e2657069d3aaf/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/sleeping_cat.jpg",
+        "studioFallbackImage": "assets/models/sleeping_cat.jpg"
+      }
+    },
+    "tabby_cat": {
+      "id": "tabby_cat",
+      "label": "Tabby Cat",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Pets",
+        "subcategory": "Cats",
+        "object_type": "animal_pet",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "cat",
+          "tabby",
           "kitty",
-          "siamese",
-          "calico",
-          "feline"
+          "pet"
         ],
         "source_tags": [
           "cat",
@@ -1927,25 +3519,111 @@
         "studioFallbackImage": "assets/items/tabby_cat.jpg"
       }
     },
-    "cardinal_bird": {
-      "id": "cardinal_bird",
-      "label": "Cardinal Bird",
+    "parrot": {
+      "id": "parrot",
+      "label": "Parrot",
       "meta": {
         "domain": "Animals & Nature",
-        "category": "Pets & Animals",
+        "category": "Pets",
         "subcategory": "Birds",
+        "object_type": "animal_pet",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "parrot",
+          "parakeet",
+          "bird",
+          "pet",
+          "colorful"
+        ],
+        "source_tags": [
+          "cute",
+          "birds",
+          "realistic"
+        ],
+        "source_categories": [
+          "animals-pets"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "0680623e5d4d432fa1732446e609fb8d",
+        "title": "Realistic Parrot",
+        "author": "fudailshajahan",
+        "license": "CC Attribution",
+        "faceCount": 36522,
+        "vertexCount": 18437,
+        "assetUrl": "https://sketchfab.com/3d-models/none-0680623e5d4d432fa1732446e609fb8d",
+        "embedUrl": "https://sketchfab.com/models/0680623e5d4d432fa1732446e609fb8d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/parrot.jpg",
+        "studioFallbackImage": "assets/models/parrot.jpg"
+      }
+    },
+    "koi_fish": {
+      "id": "koi_fish",
+      "label": "Goldfish Bowl",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Pets",
+        "subcategory": "Fish",
+        "object_type": "animal_pet",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "goldfish",
+          "koi",
+          "fish",
+          "pond",
+          "pet"
+        ],
+        "source_tags": [
+          "scene",
+          "room",
+          "modern",
+          "arcitecture",
+          "vray",
+          "medieval",
+          "cabin",
+          "furniture",
+          "vr",
+          "enviroment",
+          "museum",
+          "realistic"
+        ],
+        "source_categories": [
+          "Furniture & Home",
+          "Nature & Plants"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "726c475b43b14c5283c27059d269fad4",
+        "title": "GoldFish Bowl",
+        "author": "local.yany",
+        "license": "CC Attribution",
+        "faceCount": 222218,
+        "vertexCount": 125999,
+        "assetUrl": "https://sketchfab.com/3d-models/goldfish-bowl-726c475b43b14c5283c27059d269fad4",
+        "embedUrl": "https://sketchfab.com/models/726c475b43b14c5283c27059d269fad4/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/koi_fish.jpg",
+        "studioFallbackImage": "assets/models/koi_fish.jpg"
+      }
+    },
+    "cardinal_bird": {
+      "id": "cardinal_bird",
+      "label": "Red Cardinal",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Wildlife & Birds",
+        "subcategory": "Backyard Birds",
         "object_type": "animal_wildlife",
         "puzzle_complexity": "medium",
         "word_tags": [
-          "bird",
           "cardinal",
-          "robin",
-          "blue jay",
-          "hummingbird",
-          "owl",
-          "eagle",
+          "red bird",
+          "bird",
           "songbird",
-          "parakeet"
+          "backyard"
         ],
         "source_tags": [
           "flying",
@@ -1977,57 +3655,241 @@
         "studioFallbackImage": "assets/items/cardinal_bird.jpg"
       }
     },
-    "horse": {
-      "id": "horse",
-      "label": "Horse",
+    "mallard_duck": {
+      "id": "mallard_duck",
+      "label": "Mallard Duck",
       "meta": {
         "domain": "Animals & Nature",
-        "category": "Pets & Animals",
-        "subcategory": "Horses & Farm",
+        "category": "Wildlife & Birds",
+        "subcategory": "Water Birds",
         "object_type": "animal_wildlife",
-        "puzzle_complexity": "complex",
+        "puzzle_complexity": "medium",
         "word_tags": [
-          "horse",
-          "pony",
-          "ranch",
-          "cow",
-          "longhorn",
-          "farm",
-          "animal",
-          "riding",
-          "deer"
+          "duck",
+          "mallard",
+          "lake",
+          "pond",
+          "bird"
         ],
         "source_tags": [
-          "basemesh",
-          "quadruped",
-          "brown",
-          "zbrushsculpt",
-          "horsemodel",
-          "farm-animal",
-          "3d",
-          "horse",
-          "zbrush",
-          "animal",
-          "3dmodel"
+          "animals",
+          "duck",
+          "wildlife",
+          "nyilonelycompany"
         ],
         "source_categories": [
-          "Animals & Pets",
-          "Characters & Creatures"
+          "animals-pets",
+          "characters-creatures"
         ]
       },
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "0ef074acfc834c769a6ec37d6a4be1b9",
-        "title": "Horse basemesh",
-        "author": "Sid Ahearne",
+        "uid": "415584bc3224484fba20a482592e2157",
+        "title": "Duck_Walk (Free)",
+        "author": "Nyilonelycompany",
         "license": "CC Attribution",
-        "faceCount": 13444,
-        "vertexCount": 6724,
-        "assetUrl": "https://sketchfab.com/3d-models/horse-basemesh-0ef074acfc834c769a6ec37d6a4be1b9",
-        "embedUrl": "https://sketchfab.com/models/0ef074acfc834c769a6ec37d6a4be1b9/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "faceCount": 20828,
+        "vertexCount": 10542,
+        "assetUrl": "https://sketchfab.com/3d-models/none-415584bc3224484fba20a482592e2157",
+        "embedUrl": "https://sketchfab.com/models/415584bc3224484fba20a482592e2157/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/mallard_duck.jpg",
+        "studioFallbackImage": "assets/models/mallard_duck.jpg"
+      }
+    },
+    "horse": {
+      "id": "horse",
+      "label": "Horse",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Wildlife & Birds",
+        "subcategory": "Farm & Ranch",
+        "object_type": "animal_wildlife",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "horse",
+          "ranch",
+          "pony",
+          "texas",
+          "riding"
+        ],
+        "source_tags": [
+          "forest",
+          "animals",
+          "unreal",
+          "mammal",
+          "fbx",
+          "realistic",
+          "engine",
+          "nature",
+          "jungle",
+          "fauna",
+          "cinematic",
+          "free3dmodel"
+        ],
+        "source_categories": [
+          "animals-pets"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "65d6a70a6721495f938c93e80a5998e4",
+        "title": "HORSE - Realistic 3D Model (DEMO FREE)",
+        "author": "WildMesh 3D",
+        "license": "CC Attribution-NonCommercial",
+        "faceCount": 82426,
+        "vertexCount": 52429,
+        "assetUrl": "https://sketchfab.com/3d-models/none-65d6a70a6721495f938c93e80a5998e4",
+        "embedUrl": "https://sketchfab.com/models/65d6a70a6721495f938c93e80a5998e4/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
         "thumbnailLocal": "assets/models/horse.jpg",
         "studioFallbackImage": "assets/items/horse.jpg"
+      }
+    },
+    "deer": {
+      "id": "deer",
+      "label": "Deer",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Wildlife & Birds",
+        "subcategory": "Forest Wildlife",
+        "object_type": "animal_wildlife",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "deer",
+          "buck",
+          "stag",
+          "forest",
+          "wildlife",
+          "texas"
+        ],
+        "source_tags": [
+          "forest",
+          "animals",
+          "unreal",
+          "deer",
+          "mammal",
+          "stag",
+          "fbx",
+          "realistic",
+          "engine",
+          "nature",
+          "jungle",
+          "fauna"
+        ],
+        "source_categories": [
+          "animals-pets"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "30bd8d8458c54b0cb2d66cc12471f1d0",
+        "title": "Realistic Deer 3D Model 2.0 (Demo Free Download)",
+        "author": "WildMesh 3D",
+        "license": "CC Attribution-NonCommercial",
+        "faceCount": 15960,
+        "vertexCount": 8088,
+        "assetUrl": "https://sketchfab.com/3d-models/none-30bd8d8458c54b0cb2d66cc12471f1d0",
+        "embedUrl": "https://sketchfab.com/models/30bd8d8458c54b0cb2d66cc12471f1d0/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/deer.jpg",
+        "studioFallbackImage": "assets/models/deer.jpg"
+      }
+    },
+    "sea_turtle": {
+      "id": "sea_turtle",
+      "label": "Sea Turtle",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Wildlife & Birds",
+        "subcategory": "Ocean Life",
+        "object_type": "animal_wildlife",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "turtle",
+          "sea turtle",
+          "ocean",
+          "beach",
+          "marine"
+        ],
+        "source_tags": [
+          "turtle",
+          "animals",
+          "reptile",
+          "loggerhead",
+          "johnsonmartin",
+          "photogrammetry",
+          "3d",
+          "blender"
+        ],
+        "source_categories": [
+          "animals-pets",
+          "characters-creatures"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "c438e81e796d41d9a6ae4cc147ef8d4f",
+        "title": "Model 47A - Loggerhead Sea Turtle",
+        "author": "DigitalLife3D",
+        "license": "CC Attribution-NonCommercial",
+        "faceCount": 12496,
+        "vertexCount": 6801,
+        "assetUrl": "https://sketchfab.com/3d-models/none-c438e81e796d41d9a6ae4cc147ef8d4f",
+        "embedUrl": "https://sketchfab.com/models/c438e81e796d41d9a6ae4cc147ef8d4f/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/sea_turtle.jpg",
+        "studioFallbackImage": "assets/models/sea_turtle.jpg"
+      }
+    },
+    "butterfly": {
+      "id": "butterfly",
+      "label": "Monarch Butterfly",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Wildlife & Birds",
+        "subcategory": "Garden Wildlife",
+        "object_type": "animal_wildlife",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "butterfly",
+          "monarch",
+          "garden",
+          "spring",
+          "flowers"
+        ],
+        "source_tags": [
+          "insect",
+          "biology",
+          "flight",
+          "landing",
+          "butterfly",
+          "takeoff",
+          "education",
+          "realistic",
+          "science",
+          "nature",
+          "game-ready",
+          "monarch"
+        ],
+        "source_categories": [
+          "animals-pets",
+          "science-technology"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "9682aebc9f93491b9cf1d0b2f021a87f",
+        "title": "Monarch Butterfly (Danaus plexippus) - Animated",
+        "author": "Animal Animator",
+        "license": "CC Attribution",
+        "faceCount": 35528,
+        "vertexCount": 18036,
+        "assetUrl": "https://sketchfab.com/3d-models/none-9682aebc9f93491b9cf1d0b2f021a87f",
+        "embedUrl": "https://sketchfab.com/models/9682aebc9f93491b9cf1d0b2f021a87f/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/butterfly.jpg",
+        "studioFallbackImage": "assets/models/butterfly.jpg"
       }
     },
     "red_rose": {
@@ -2036,17 +3898,15 @@
       "meta": {
         "domain": "Animals & Nature",
         "category": "Flowers & Trees",
-        "subcategory": "Garden Flowers",
+        "subcategory": "Flowers",
         "object_type": "botanical",
         "puzzle_complexity": "medium",
         "word_tags": [
           "rose",
           "roses",
-          "flower",
-          "garden",
-          "bouquet",
           "red rose",
-          "bloom"
+          "flower",
+          "garden"
         ],
         "source_tags": [
           "flower",
@@ -2085,7 +3945,7 @@
       "meta": {
         "domain": "Animals & Nature",
         "category": "Flowers & Trees",
-        "subcategory": "Garden Flowers",
+        "subcategory": "Flowers",
         "object_type": "botanical",
         "puzzle_complexity": "medium",
         "word_tags": [
@@ -2093,8 +3953,7 @@
           "flower",
           "yellow",
           "garden",
-          "summer",
-          "plant"
+          "summer"
         ],
         "source_tags": [
           "plant",
@@ -2124,25 +3983,328 @@
         "studioFallbackImage": "assets/items/sunflower.jpg"
       }
     },
+    "tulip": {
+      "id": "tulip",
+      "label": "Tulip",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Flowers",
+        "object_type": "botanical",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "tulip",
+          "flower",
+          "spring",
+          "garden",
+          "bloom"
+        ],
+        "source_tags": [
+          "bulb",
+          "plant",
+          "flower",
+          "spring",
+          "tulip",
+          "props",
+          "tulips",
+          "bulbous",
+          "lily-flower",
+          "noai"
+        ],
+        "source_categories": [
+          "nature-plants"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "0b2380f2807549c297a784c7223dc520",
+        "title": "Lily flowered maroon tulip",
+        "author": "daromanova",
+        "license": "Free Standard",
+        "faceCount": 5576,
+        "vertexCount": 3018,
+        "assetUrl": "https://sketchfab.com/3d-models/none-0b2380f2807549c297a784c7223dc520",
+        "embedUrl": "https://sketchfab.com/models/0b2380f2807549c297a784c7223dc520/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/tulip.jpg",
+        "studioFallbackImage": "assets/models/tulip.jpg"
+      }
+    },
+    "potted_plant": {
+      "id": "potted_plant",
+      "label": "Houseplant",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Potted Plants",
+        "object_type": "botanical",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "plant",
+          "houseplant",
+          "garden",
+          "pot",
+          "greenery"
+        ],
+        "source_tags": [
+          "potplant",
+          "plant",
+          "terracotta",
+          "pot",
+          "vase",
+          "medium",
+          "leaf",
+          "green"
+        ],
+        "source_categories": [
+          "decorative",
+          "plants",
+          "potted plants",
+          "nature"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "potted_plant_01",
+        "title": "Potted Plant 01",
+        "author": "Rico Cilliers",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/potted_plant_01",
+        "embedUrl": "https://sketchfab.com/models/1ab9bf841df04c07b1819be596327629/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/potted_plant.png",
+        "studioFallbackImage": "assets/models/potted_plant.png"
+      }
+    },
+    "succulent": {
+      "id": "succulent",
+      "label": "Potted Succulent",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Potted Plants",
+        "object_type": "botanical",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "succulent",
+          "cactus",
+          "plant",
+          "garden",
+          "pot"
+        ],
+        "source_tags": [
+          "cactus",
+          "aloe",
+          "succulent",
+          "potplant",
+          "small",
+          "pot",
+          "plant",
+          "decor"
+        ],
+        "source_categories": [
+          "decorative",
+          "plants",
+          "potted plants",
+          "succulent",
+          "nature"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "potted_plant_04",
+        "title": "Potted Plant 04",
+        "author": "James Ray Cock",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/potted_plant_04",
+        "embedUrl": "https://sketchfab.com/models/4748b5fc091b48ea834d37678851a27c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/succulent.png",
+        "studioFallbackImage": "assets/models/succulent.png"
+      }
+    },
+    "jacaranda_tree": {
+      "id": "jacaranda_tree",
+      "label": "Flowering Tree",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Trees",
+        "object_type": "botanical",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "tree",
+          "flowering tree",
+          "purple",
+          "blossom",
+          "park",
+          "shade"
+        ],
+        "source_tags": [
+          "tree",
+          "natural",
+          "nature",
+          "green",
+          "plant",
+          "outdoor",
+          "leaf",
+          "botany",
+          "leaves",
+          "forest",
+          "jungle",
+          "foliage",
+          "geometry nodes",
+          "bark",
+          "trunk",
+          "jacaranda"
+        ],
+        "source_categories": [
+          "nature",
+          "plants",
+          "trees",
+          "collection: verdant_trail"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "jacaranda_tree",
+        "title": "Jacaranda Tree",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/jacaranda_tree",
+        "embedUrl": "https://sketchfab.com/models/380a2c4bfa6d4ac5b73dc6b001651b4c/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/jacaranda_tree.png",
+        "studioFallbackImage": "assets/models/jacaranda_tree.png"
+      }
+    },
+    "pine_tree": {
+      "id": "pine_tree",
+      "label": "Pine Tree",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Trees",
+        "object_type": "botanical",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "pine",
+          "pine tree",
+          "evergreen",
+          "forest",
+          "woods",
+          "christmas"
+        ],
+        "source_tags": [
+          "pine",
+          "tree",
+          "needles",
+          "branches",
+          "woodland",
+          "coniferous",
+          "plants",
+          "geometry nodes",
+          "foliage",
+          "natural",
+          "trunk",
+          "bark",
+          "environment",
+          "vegetation",
+          "evergreen",
+          "forest"
+        ],
+        "source_categories": [
+          "nature",
+          "plants",
+          "trees",
+          "collection: pine_forest"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "pine_tree_01",
+        "title": "Pine Tree 01",
+        "author": "Rob Tuytel, Rico Cilliers",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/pine_tree_01",
+        "embedUrl": "https://sketchfab.com/models/ece69535f7584e099488f65f2072264e/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/pine_tree.png",
+        "studioFallbackImage": "assets/models/pine_tree.png"
+      }
+    },
+    "palm_tree": {
+      "id": "palm_tree",
+      "label": "Palm Tree",
+      "meta": {
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Trees",
+        "object_type": "botanical",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "palm tree",
+          "beach",
+          "coast",
+          "tropical",
+          "vacation"
+        ],
+        "source_tags": [
+          "tree",
+          "palm",
+          "unreal",
+          "realistic",
+          "game-ready",
+          "2025",
+          "unity",
+          "game",
+          "free",
+          "realityscan"
+        ],
+        "source_categories": [
+          "architecture",
+          "nature-plants"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "d05c8ffb6ec64a7184c4b673e21f7224",
+        "title": "Realistic Palm Tree 2 Free",
+        "author": "Next Spring",
+        "license": "CC Attribution",
+        "faceCount": 60764,
+        "vertexCount": 25572,
+        "assetUrl": "https://sketchfab.com/3d-models/none-d05c8ffb6ec64a7184c4b673e21f7224",
+        "embedUrl": "https://sketchfab.com/models/d05c8ffb6ec64a7184c4b673e21f7224/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/palm_tree.jpg",
+        "studioFallbackImage": "assets/models/palm_tree.jpg"
+      }
+    },
     "oak_tree": {
       "id": "oak_tree",
       "label": "Oak Tree",
       "meta": {
         "domain": "Animals & Nature",
         "category": "Flowers & Trees",
-        "subcategory": "Trees & Forest",
+        "subcategory": "Trees",
         "object_type": "botanical",
         "puzzle_complexity": "complex",
         "word_tags": [
-          "tree",
           "oak",
           "oak tree",
-          "pine",
-          "forest",
-          "woods",
-          "park",
           "shade",
-          "pecan tree"
+          "texas",
+          "forest",
+          "park"
         ],
         "source_tags": [
           "tree",
@@ -2176,59 +4338,79 @@
         "studioFallbackImage": "assets/items/oak_tree.jpg"
       }
     },
-    "cozy_cottage": {
-      "id": "cozy_cottage",
-      "label": "Country Home",
+    "bluebonnet": {
+      "id": "bluebonnet",
+      "label": "Texas Bluebonnet",
       "meta": {
-        "domain": "Places & Landmarks",
-        "category": "Special Places",
-        "subcategory": "Home & Gathering",
-        "object_type": "architecture_place",
+        "domain": "Animals & Nature",
+        "category": "Flowers & Trees",
+        "subcategory": "Texas Wildflowers",
+        "object_type": "botanical",
         "puzzle_complexity": "medium",
         "word_tags": [
-          "home",
-          "house",
-          "porch",
-          "cottage",
-          "farm",
-          "church",
-          "chapel",
-          "cabin",
-          "countryside",
-          "family"
+          "bluebonnet",
+          "texas",
+          "wildflower",
+          "state flower",
+          "spring"
+        ],
+        "source_tags": [],
+        "source_categories": []
+      },
+      "model3d": {
+        "platform": "Nano Banana Fallback",
+        "status": "nano_banana_fallback",
+        "uid": "",
+        "title": "Texas Bluebonnet (Generate via Nano Banana → Image-to-3D)",
+        "author": "Study Studio Render",
+        "license": "Internal / Custom",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "",
+        "embedUrl": "",
+        "thumbnailLocal": "assets/items/bluebonnet.jpg",
+        "studioFallbackImage": "assets/items/bluebonnet.jpg"
+      }
+    },
+    "lighthouse": {
+      "id": "lighthouse",
+      "label": "Lighthouse",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Scenery & Places",
+        "subcategory": "Beach & Coast",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "lighthouse",
+          "beach",
+          "ocean",
+          "coast",
+          "sea",
+          "vacation"
         ],
         "source_tags": [
-          "fence",
-          "wooden",
-          "cute",
-          "flower",
-          "cottage",
-          "garden",
-          "exterior",
-          "residential",
-          "country",
-          "whimsical",
-          "pink",
-          "fairy"
+          "lighthouse",
+          "architecture",
+          "building"
         ],
         "source_categories": [
-          "architecture",
-          "furniture-home"
+          "Architecture"
         ]
       },
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "35c774166fcc4ece8c9f3886a70f5b60",
-        "title": "Charming Pink Cottage House Free",
-        "author": "mata",
+        "uid": "464af883421f4ac68ede2605f4f1407b",
+        "title": "Lighthouse",
+        "author": "KarlDufresne",
         "license": "CC Attribution",
-        "faceCount": 16446,
-        "vertexCount": 8188,
-        "assetUrl": "https://sketchfab.com/3d-models/none-35c774166fcc4ece8c9f3886a70f5b60",
-        "embedUrl": "https://sketchfab.com/models/35c774166fcc4ece8c9f3886a70f5b60/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/cozy_cottage.jpg",
-        "studioFallbackImage": "assets/items/cozy_cottage.jpg"
+        "faceCount": 3740,
+        "vertexCount": 2120,
+        "assetUrl": "https://sketchfab.com/3d-models/lighthouse-464af883421f4ac68ede2605f4f1407b",
+        "embedUrl": "https://sketchfab.com/models/464af883421f4ac68ede2605f4f1407b/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/lighthouse.jpg",
+        "studioFallbackImage": "assets/items/lighthouse.jpg"
       }
     },
     "mountain_lake": {
@@ -2236,20 +4418,17 @@
       "label": "Mountains",
       "meta": {
         "domain": "Places & Landmarks",
-        "category": "Outdoor Scenery",
-        "subcategory": "Mountains & Lakes",
+        "category": "Scenery & Places",
+        "subcategory": "Mountains",
         "object_type": "landscape_diorama",
         "puzzle_complexity": "medium",
         "word_tags": [
           "mountains",
-          "lake",
-          "river",
+          "peaks",
+          "alps",
           "rockies",
-          "colorado",
           "scenery",
-          "nature",
-          "camping",
-          "park"
+          "nature"
         ],
         "source_tags": [
           "sky",
@@ -2281,29 +4460,144 @@
         "studioFallbackImage": "assets/items/mountain_lake.jpg"
       }
     },
-    "lighthouse": {
-      "id": "lighthouse",
-      "label": "Lighthouse",
+    "wooden_pier": {
+      "id": "wooden_pier",
+      "label": "Lake Pier",
       "meta": {
         "domain": "Places & Landmarks",
-        "category": "Outdoor Scenery",
-        "subcategory": "Beach & Coast",
-        "object_type": "architecture_landmark",
+        "category": "Scenery & Places",
+        "subcategory": "Lake & River",
+        "object_type": "architecture_place",
         "puzzle_complexity": "medium",
         "word_tags": [
-          "lighthouse",
-          "beach",
-          "ocean",
-          "coast",
-          "sea",
-          "galveston",
-          "vacation",
-          "shore"
+          "lake",
+          "river",
+          "pier",
+          "dock",
+          "fishing",
+          "water"
         ],
         "source_tags": [
-          "lighthouse",
+          "old",
+          "wooden",
+          "wood",
+          "pier",
+          "ship",
+          "maritime",
+          "sea",
+          "water",
+          "ocean",
+          "worn",
+          "structure",
+          "scaffolding",
+          "dock",
+          "jetty",
+          "landing",
+          "wharf",
+          "mossy",
+          "modular"
+        ],
+        "source_categories": [
+          "structures",
+          "collection: smugglers_cove"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "modular_wooden_pier",
+        "title": "Modular Wooden Pier",
+        "author": "Rico Cilliers",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/modular_wooden_pier",
+        "embedUrl": "",
+        "thumbnailLocal": "assets/models/wooden_pier.png",
+        "studioFallbackImage": "assets/models/wooden_pier.png"
+      }
+    },
+    "red_barn": {
+      "id": "red_barn",
+      "label": "Farm & Barn",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Scenery & Places",
+        "subcategory": "Countryside & Farm",
+        "object_type": "architecture_place",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "barn",
+          "farm",
+          "countryside",
+          "ranch",
+          "rural",
+          "homestead"
+        ],
+        "source_tags": [
+          "apocalyptic",
+          "soviet",
+          "retro",
+          "post",
+          "chicken",
+          "ready",
+          "bricks",
+          "barn",
+          "eastern",
+          "rural",
+          "farm",
+          "coop"
+        ],
+        "source_categories": [
           "architecture",
-          "building"
+          "furniture-home"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "4708a315b2ff42d08c55c6f5d5ca7c21",
+        "title": "Rural Brick House with Barn and Chicken Coop",
+        "author": "Vitalii.Sandula",
+        "license": "CC Attribution",
+        "faceCount": 4318,
+        "vertexCount": 2899,
+        "assetUrl": "https://sketchfab.com/3d-models/none-4708a315b2ff42d08c55c6f5d5ca7c21",
+        "embedUrl": "https://sketchfab.com/models/4708a315b2ff42d08c55c6f5d5ca7c21/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/red_barn.jpg",
+        "studioFallbackImage": "assets/models/red_barn.jpg"
+      }
+    },
+    "log_cabin": {
+      "id": "log_cabin",
+      "label": "Wooden Cabin",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Scenery & Places",
+        "subcategory": "Home & Vacation",
+        "object_type": "architecture_place",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "cabin",
+          "home",
+          "house",
+          "woods",
+          "vacation",
+          "mountain cabin"
+        ],
+        "source_tags": [
+          "forest",
+          "camping",
+          "log",
+          "rustic",
+          "detailed",
+          "cabin",
+          "4k",
+          "realistic",
+          "woods",
+          "pbr",
+          "wood",
+          "noai"
         ],
         "source_categories": [
           "architecture"
@@ -2312,16 +4606,114 @@
       "model3d": {
         "platform": "Sketchfab (Downloadable)",
         "status": "verified_3d",
-        "uid": "464af883421f4ac68ede2605f4f1407b",
-        "title": "Lighthouse",
-        "author": "KarlDufresne",
+        "uid": "94ed8fca6efa48eaabe37b62da2fd333",
+        "title": "Log Cabin Wooden",
+        "author": "Tyler Regnart",
         "license": "CC Attribution",
-        "faceCount": 3740,
-        "vertexCount": 2120,
-        "assetUrl": "https://sketchfab.com/3d-models/none-464af883421f4ac68ede2605f4f1407b",
-        "embedUrl": "https://sketchfab.com/models/464af883421f4ac68ede2605f4f1407b/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
-        "thumbnailLocal": "assets/models/lighthouse.jpg",
-        "studioFallbackImage": "assets/items/lighthouse.jpg"
+        "faceCount": 12883,
+        "vertexCount": 6832,
+        "assetUrl": "https://sketchfab.com/3d-models/none-94ed8fca6efa48eaabe37b62da2fd333",
+        "embedUrl": "https://sketchfab.com/models/94ed8fca6efa48eaabe37b62da2fd333/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/log_cabin.jpg",
+        "studioFallbackImage": "assets/models/log_cabin.jpg"
+      }
+    },
+    "chapel_church": {
+      "id": "chapel_church",
+      "label": "Historic Chapel",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Scenery & Places",
+        "subcategory": "Church & Community",
+        "object_type": "architecture_place",
+        "puzzle_complexity": "medium",
+        "word_tags": [
+          "church",
+          "chapel",
+          "faith",
+          "community",
+          "worship",
+          "steeple"
+        ],
+        "source_tags": [
+          "wooden",
+          "small",
+          "chapel",
+          "russian",
+          "russia",
+          "karelia",
+          "kizhi",
+          "wood",
+          "church"
+        ],
+        "source_categories": [
+          "architecture",
+          "places-travel"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "0dbc0ad6c0e5447cb817711f2167f76f",
+        "title": "Karelian Orthodox Chapel",
+        "author": "andrea.notarstefano",
+        "license": "CC Attribution",
+        "faceCount": 56184,
+        "vertexCount": 55163,
+        "assetUrl": "https://sketchfab.com/3d-models/none-0dbc0ad6c0e5447cb817711f2167f76f",
+        "embedUrl": "https://sketchfab.com/models/0dbc0ad6c0e5447cb817711f2167f76f/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/chapel_church.jpg",
+        "studioFallbackImage": "assets/models/chapel_church.jpg"
+      }
+    },
+    "park_bench": {
+      "id": "park_bench",
+      "label": "Park Bench",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Scenery & Places",
+        "subcategory": "Park & Garden",
+        "object_type": "architecture_place",
+        "puzzle_complexity": "simple",
+        "word_tags": [
+          "park",
+          "bench",
+          "garden",
+          "neighborhood",
+          "walk",
+          "shade"
+        ],
+        "source_tags": [
+          "vintage",
+          "old",
+          "wooden",
+          "worn",
+          "antique",
+          "farmhouse",
+          "aged",
+          "rustic",
+          "small",
+          "seat",
+          "stool"
+        ],
+        "source_categories": [
+          "furniture",
+          "seating"
+        ]
+      },
+      "model3d": {
+        "platform": "Poly Haven (CC0)",
+        "status": "verified_3d",
+        "uid": "painted_wooden_bench",
+        "title": "Painted Wooden Bench",
+        "author": "Kirill Sannikov",
+        "license": "CC0 (Public Domain)",
+        "faceCount": null,
+        "vertexCount": null,
+        "assetUrl": "https://polyhaven.com/a/painted_wooden_bench",
+        "embedUrl": "https://sketchfab.com/models/79edba863c5a43b69a6e499c6adca942/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/park_bench.png",
+        "studioFallbackImage": "assets/models/park_bench.png"
       }
     },
     "statue_of_liberty": {
@@ -2336,12 +4728,9 @@
         "word_tags": [
           "statue of liberty",
           "new york",
-          "landmark",
-          "monument",
-          "travel",
           "america",
-          "alamo",
-          "capitol"
+          "monument",
+          "travel"
         ],
         "source_tags": [
           "france",
@@ -2376,21 +4765,19 @@
     },
     "golden_gate_bridge": {
       "id": "golden_gate_bridge",
-      "label": "Golden Gate",
+      "label": "Golden Gate Bridge",
       "meta": {
         "domain": "Places & Landmarks",
         "category": "Landmarks",
-        "subcategory": "Bridges & Cities",
+        "subcategory": "American Landmarks",
         "object_type": "architecture_landmark",
         "puzzle_complexity": "complex",
         "word_tags": [
-          "bridge",
           "golden gate",
           "san francisco",
+          "bridge",
           "city",
-          "skyline",
-          "landmark",
-          "travel"
+          "california"
         ],
         "source_tags": [
           "gate",
@@ -2414,6 +4801,43 @@
         "studioFallbackImage": "assets/items/golden_gate_bridge.jpg"
       }
     },
+    "mount_rushmore": {
+      "id": "mount_rushmore",
+      "label": "Mount Rushmore",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "American Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "mount rushmore",
+          "south dakota",
+          "monument",
+          "america",
+          "travel"
+        ],
+        "source_tags": [
+          "agisoft",
+          "photoscan"
+        ],
+        "source_categories": []
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "35f1f1ff7b7c4e26a22857da508af493",
+        "title": "Mount Rushmore III",
+        "author": "Mark Burginger architect",
+        "license": "CC Attribution-NonCommercial",
+        "faceCount": 9306,
+        "vertexCount": 4820,
+        "assetUrl": "https://sketchfab.com/3d-models/none-35f1f1ff7b7c4e26a22857da508af493",
+        "embedUrl": "https://sketchfab.com/models/35f1f1ff7b7c4e26a22857da508af493/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/mount_rushmore.jpg",
+        "studioFallbackImage": "assets/models/mount_rushmore.jpg"
+      }
+    },
     "eiffel_tower": {
       "id": "eiffel_tower",
       "label": "Eiffel Tower",
@@ -2428,10 +4852,7 @@
           "paris",
           "france",
           "europe",
-          "travel",
-          "landmark",
-          "monument",
-          "tower"
+          "travel"
         ],
         "source_tags": [
           "france",
@@ -2465,6 +4886,228 @@
         "embedUrl": "https://sketchfab.com/models/8553f94d06e24cb4b0fde1080f281674/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
         "thumbnailLocal": "assets/models/eiffel_tower.jpg",
         "studioFallbackImage": "assets/items/eiffel_tower.jpg"
+      }
+    },
+    "big_ben": {
+      "id": "big_ben",
+      "label": "Big Ben",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "World Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "big ben",
+          "london",
+          "england",
+          "clock tower",
+          "europe"
+        ],
+        "source_tags": [
+          "clocktower"
+        ],
+        "source_categories": [
+          "architecture",
+          "cultural-heritage-history"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "9a1c691fac774bcca4e2ba565c4c9d9b",
+        "title": "Clock Tower (Big Ben)",
+        "author": "ManySince910",
+        "license": "CC Attribution",
+        "faceCount": 38540,
+        "vertexCount": 33751,
+        "assetUrl": "https://sketchfab.com/3d-models/none-9a1c691fac774bcca4e2ba565c4c9d9b",
+        "embedUrl": "https://sketchfab.com/models/9a1c691fac774bcca4e2ba565c4c9d9b/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/big_ben.jpg",
+        "studioFallbackImage": "assets/models/big_ben.jpg"
+      }
+    },
+    "colosseum": {
+      "id": "colosseum",
+      "label": "Colosseum",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "World Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "colosseum",
+          "rome",
+          "italy",
+          "europe",
+          "travel"
+        ],
+        "source_tags": [
+          "rome",
+          "ancient",
+          "roman",
+          "colosseum"
+        ],
+        "source_categories": [
+          "architecture"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "e749705838044be78ced42205f9f9dda",
+        "title": "Colosseum",
+        "author": "Carlos.Maciel",
+        "license": "CC Attribution",
+        "faceCount": 11801,
+        "vertexCount": 10808,
+        "assetUrl": "https://sketchfab.com/3d-models/none-e749705838044be78ced42205f9f9dda",
+        "embedUrl": "https://sketchfab.com/models/e749705838044be78ced42205f9f9dda/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/colosseum.jpg",
+        "studioFallbackImage": "assets/models/colosseum.jpg"
+      }
+    },
+    "leaning_tower": {
+      "id": "leaning_tower",
+      "label": "Tower of Pisa",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "World Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "pisa",
+          "leaning tower",
+          "italy",
+          "europe",
+          "travel"
+        ],
+        "source_tags": [
+          "tower",
+          "torre",
+          "belltower",
+          "romanesque",
+          "photogrammetry",
+          "pisatower",
+          "leaningtower",
+          "towerofpisa",
+          "romanesque-building",
+          "pisa_tower",
+          "bonanno_pisano",
+          "leaning-tower"
+        ],
+        "source_categories": [
+          "architecture",
+          "cultural-heritage-history"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "f0456bc36bdc4bfd8890f0dfdaf86656",
+        "title": "Leaning tower of Pisa",
+        "author": "Aglaiapoulida",
+        "license": "CC Attribution",
+        "faceCount": 54454,
+        "vertexCount": 27227,
+        "assetUrl": "https://sketchfab.com/3d-models/none-f0456bc36bdc4bfd8890f0dfdaf86656",
+        "embedUrl": "https://sketchfab.com/models/f0456bc36bdc4bfd8890f0dfdaf86656/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/leaning_tower.jpg",
+        "studioFallbackImage": "assets/models/leaning_tower.jpg"
+      }
+    },
+    "taj_mahal": {
+      "id": "taj_mahal",
+      "label": "Taj Mahal",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "World Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "taj mahal",
+          "india",
+          "landmark",
+          "monument",
+          "travel"
+        ],
+        "source_tags": [
+          "taj",
+          "monument",
+          "historical",
+          "taj-mahal"
+        ],
+        "source_categories": [
+          "architecture",
+          "art-abstract"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "df6d5328741c4abb96f3ecd4c933c7bd",
+        "title": "Taj Mahal",
+        "author": "AtheneaAtlas",
+        "license": "CC Attribution-NonCommercial",
+        "faceCount": 138713,
+        "vertexCount": 69094,
+        "assetUrl": "https://sketchfab.com/3d-models/none-df6d5328741c4abb96f3ecd4c933c7bd",
+        "embedUrl": "https://sketchfab.com/models/df6d5328741c4abb96f3ecd4c933c7bd/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/taj_mahal.jpg",
+        "studioFallbackImage": "assets/models/taj_mahal.jpg"
+      }
+    },
+    "sydney_opera": {
+      "id": "sydney_opera",
+      "label": "Sydney Opera House",
+      "meta": {
+        "domain": "Places & Landmarks",
+        "category": "Landmarks",
+        "subcategory": "World Landmarks",
+        "object_type": "architecture_landmark",
+        "puzzle_complexity": "complex",
+        "word_tags": [
+          "sydney",
+          "opera house",
+          "australia",
+          "harbor",
+          "travel"
+        ],
+        "source_tags": [
+          "australia",
+          "cultural",
+          "culture",
+          "travel",
+          "sydney",
+          "stylised",
+          "landmarks",
+          "opera",
+          "architecture",
+          "blender",
+          "pbr",
+          "lowpoly"
+        ],
+        "source_categories": [
+          "cultural-heritage-history",
+          "places-travel"
+        ]
+      },
+      "model3d": {
+        "platform": "Sketchfab (Downloadable)",
+        "status": "verified_3d",
+        "uid": "317b2d540f0a4f7e8d87dd3b0372712d",
+        "title": "Sydney Opera House",
+        "author": "Nick Reinhardt",
+        "license": "CC Attribution",
+        "faceCount": 62424,
+        "vertexCount": 31593,
+        "assetUrl": "https://sketchfab.com/3d-models/none-317b2d540f0a4f7e8d87dd3b0372712d",
+        "embedUrl": "https://sketchfab.com/models/317b2d540f0a4f7e8d87dd3b0372712d/embed?autospin=0.45&autostart=1&ui_infos=0&ui_watermark=0&ui_help=0&ui_settings=0&ui_vr=0&ui_annotations=0",
+        "thumbnailLocal": "assets/models/sydney_opera.jpg",
+        "studioFallbackImage": "assets/models/sydney_opera.jpg"
       }
     }
   }

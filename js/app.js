@@ -1,12 +1,16 @@
 /**
- * VR 3D Puzzle — Interactive Participant Preference Interview (v1.1.0)
+ * VR 3D Puzzle — Interactive Participant Preference Interview (v2.0.0)
  *
- * Refinements:
- *  - Ultra-clean Setup screen (no B-01–B-03 toggle; keep `?include_bg=1` URL-only; technical settings collapsed).
- *  - Ultra-clean Elder visual cards: big real 3D model picture + short 1–2 word title only (zero subtitle clutter).
- *  - Interactive 360° 3D spin preview modal on every downloadable Sketchfab 3D model.
- *  - Automated Word-Type & Metadata Categorization (Domain → Category → Subcategory → Object Type → Attributes → Complexity)
- *    for both catalog objects AND free-text custom answers, plus 1-click live Sketchfab 3D auto-lookup in the Interviewer Drawer.
+ * Unified Elder-Proof Design:
+ *  - Ultra-condensed Interviewer Setup with a crisp top-right "+ Pre-Content" pill (for pitching B-01–B-03).
+ *  - Minimal center-aligned Welcome screen: "Let's design your 3D puzzle" / "Tap anything you enjoy."
+ *  - ONE single consistent flat-deck pattern across all 18 questions:
+ *      3 authentic free 3D models (or 3D Reading Banners) + 1 "Not here →" card = always 4 tiles!
+ *  - ONE single clear ← Back button (no competing "Earlier choices" / "All categories" controls).
+ *  - Zero layout-shifting chip strip above the grid — selected cards highlight cleanly in place.
+ *  - Dual "Pick 1 or 2" feedback: upfront cue pill + gentle inline "Want to pick 1 more?" prompt on Next.
+ *  - Interactive 360° 3D spin preview, category sound effects, automated word-type metadata categorization,
+ *    P-01 Piku Showdown, and live Google Sheets + Excel CSV sync.
  */
 
 import {
@@ -40,7 +44,6 @@ import {
 const TEXT_SCALES = ["normal", "large", "xlarge"];
 const TEXT_SCALE_KEY = "vr_puzzle_interview_text_scale_v1";
 
-// ---- DOM References ----
 const dom = {
   topbar: document.getElementById("topbar"),
   sectionPill: document.getElementById("section-pill"),
@@ -87,7 +90,6 @@ const dom = {
   toast: document.getElementById("toast")
 };
 
-// ---- Helpers ----
 function todayIsoDate() {
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -113,10 +115,9 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => {
     dom.toast.hidden = true;
-  }, 2600);
+  }, 2400);
 }
 
-// ---- Application State ----
 const urlParams = new URLSearchParams(window.location.search);
 
 const state = {
@@ -127,7 +128,6 @@ const state = {
   interviewerInitials: "",
   consentConfirmed: false,
   mode: urlParams.get("mode") === "practice" ? "practice" : "study",
-  // URL-only pitch flag (?include_bg=1) — removed from Setup UI per preference
   includeBackground: urlParams.get("include_bg") === "1" || urlParams.get("stage") === "full",
   startIso: "",
   startClock: "",
@@ -135,10 +135,9 @@ const state = {
   endClock: "",
   breaksTaken: 0,
   questionIndex: 0,
-  activeCategoryId: null,
   page: 0,
+  showSecondPickNudge: false,
   answers: {},
-  // Active 360° 3D preview modal target
   preview3dTarget: null,
   showdown: {
     mode: "bracket",
@@ -182,18 +181,14 @@ function ensureAnswer(qId) {
     state.answers[qId] = {
       status: "unanswered",
       selectedIds: [],
-      customItems: [], // { id, label, meta, linked3d? }
-      categoryPath: [],
+      customItems: [],
+      pagesViewed: 1,
       probeNotes: ""
     };
   }
   return state.answers[qId];
 }
 
-/**
- * Build a complete rich object record for any custom participant entry,
- * automatically classified by categorizer.js and optionally bound to a live Sketchfab 3D match.
- */
 function buildCustomItemRecord(custEntry, q) {
   const label = String(custEntry.label || "").trim();
   const meta = custEntry.meta || categorizeCustomWord(label, q);
@@ -202,13 +197,15 @@ function buildCustomItemRecord(custEntry, q) {
 
   return {
     id: custEntry.id || `custom_${q ? q.id : "x"}_${slug}`,
+    kind: linked ? "model3d" : "banner",
     label,
+    banner: { bg: "#3A2416", accent: "#F2B13A", text: "#FFFDF8", icon: "★", subtitle: meta.category || "Custom Choice" },
     image: (linked && linked.thumbUrl) || "",
     fallbackImage: "",
     isCustom: true,
     sfx: meta.sfx || (q && q.sfx) || "object",
     status: linked ? "verified_3d" : "nano_banana_fallback",
-    bestPlatform: linked ? linked.platform : "Search 3D / Nano Banana Fallback",
+    bestPlatform: linked ? linked.platform : "Search 3D / Banner or Nano Banana",
     assetUid: linked ? linked.uid : "",
     assetTitle: linked ? linked.title : label,
     assetAuthor: linked ? linked.author : "",
@@ -242,10 +239,10 @@ function collectAllShortlistCandidates() {
     for (const id of ans.selectedIds) {
       if (ITEMS[id] && !seen.has(id)) {
         seen.add(id);
-        const override = q.itemLabelsOverride && q.itemLabelsOverride[id];
+        const overrideLabel = q.itemLabelsOverride && q.itemLabelsOverride[id];
         list.push({
           ...ITEMS[id],
-          label: override ? override.label : ITEMS[id].label,
+          label: overrideLabel || ITEMS[id].label,
           fromQuestion: q.id,
           sectionTitle: q.sectionTitle
         });
@@ -256,9 +253,8 @@ function collectAllShortlistCandidates() {
       const key = `custom:${cust.label.toLowerCase()}`;
       if (!seen.has(key)) {
         seen.add(key);
-        const obj = buildCustomItemRecord(cust, q);
         list.push({
-          ...obj,
+          ...buildCustomItemRecord(cust, q),
           fromQuestion: q.id,
           sectionTitle: q.sectionTitle
         });
@@ -268,27 +264,38 @@ function collectAllShortlistCandidates() {
   return list;
 }
 
+/**
+ * Renders either a real 3D model thumbnail OR a chunky beveled 3D Reading Banner Plaque.
+ */
+function renderItemVisual(itemObj, displayLabel) {
+  if (itemObj.kind === "banner" && itemObj.banner && !itemObj.image) {
+    const b = itemObj.banner;
+    return `
+      <div class="banner-plaque" style="--plaque-bg:${escapeHtml(b.bg)};--plaque-accent:${escapeHtml(b.accent)};--plaque-text:${escapeHtml(b.text || "#FFFFFF")};">
+        <div class="banner-plaque-face">
+          <div class="banner-plaque-icon" aria-hidden="true">${escapeHtml(b.icon || "★")}</div>
+          <div class="banner-plaque-main">${escapeHtml(displayLabel || itemObj.label)}</div>
+          ${b.subtitle ? `<div class="banner-plaque-sub">${escapeHtml(b.subtitle)}</div>` : ""}
+        </div>
+      </div>`;
+  }
+  return `
+    <div class="visual-card-media">
+      <img src="${escapeHtml(itemObj.image)}" onerror="this.src='${escapeHtml(itemObj.fallbackImage || "")}'" alt="${escapeHtml(displayLabel || itemObj.label)}" loading="eager" />
+    </div>`;
+}
+
 // ---- 360° Interactive 3D Viewer Modal ----
 function open3DPreviewModal(itemObj, onPickCallback = null) {
-  if (!itemObj || !itemObj.embedUrl) {
-    showToast("No 360° preview for this item.");
-    return;
-  }
+  if (!itemObj || !itemObj.embedUrl) return;
   state.preview3dTarget = { itemObj, onPickCallback };
   dom.viewer3dTitle.textContent = itemObj.label;
   const parts = [];
   if (itemObj.bestPlatform) parts.push(itemObj.bestPlatform);
   if (itemObj.assetLicense) parts.push(itemObj.assetLicense);
-  if (itemObj.meta) parts.push(`${itemObj.meta.domain} → ${itemObj.meta.category}`);
   dom.viewer3dMeta.textContent = parts.join(" · ");
   dom.viewer3dIframe.src = itemObj.embedUrl;
-
-  if (typeof onPickCallback === "function") {
-    dom.btn3dPick.hidden = false;
-  } else {
-    dom.btn3dPick.hidden = true;
-  }
-
+  dom.btn3dPick.hidden = typeof onPickCallback !== "function";
   dom.viewer3dModal.hidden = false;
   soundEngine.play("tap");
 }
@@ -314,28 +321,24 @@ function cycleTextScale() {
   const cur = document.body.dataset.textScale || "normal";
   const next = TEXT_SCALES[(TEXT_SCALES.indexOf(cur) + 1) % TEXT_SCALES.length];
   document.body.dataset.textScale = next;
-  try {
-    localStorage.setItem(TEXT_SCALE_KEY, next);
-  } catch (_) {}
+  try { localStorage.setItem(TEXT_SCALE_KEY, next); } catch (_) {}
   updateTextScaleButton();
   soundEngine.play("tap");
-  showToast(next === "normal" ? "Standard text size" : next === "large" ? "Larger text size" : "Extra large text size");
 }
 
 function updateTextScaleButton() {
   const cur = document.body.dataset.textScale || "normal";
-  const labels = { normal: "A+", large: "A++", xlarge: "A" };
-  dom.btnTextSize.querySelector(".btn-glyph").textContent = labels[cur] || "A+";
+  dom.btnTextSize.querySelector(".btn-glyph").textContent = { normal: "A+", large: "A++", xlarge: "A" }[cur] || "A+";
 }
 
 function updateSoundButton() {
   const on = soundEngine.isEnabled();
   dom.soundIcon.textContent = on ? "🔊" : "🔇";
-  dom.soundLabel.textContent = on ? "Sound On" : "Muted";
+  dom.soundLabel.textContent = on ? "Sound" : "Muted";
   dom.btnSound.classList.toggle("is-muted", !on);
 }
 
-// ---- Interviewer Drawer (Probes, Automated Metadata & Live 3D Auto-Search) ----
+// ---- Interviewer Drawer ----
 function openDrawer() {
   dom.interviewerDrawer.hidden = false;
   dom.btnInterviewerToggle.setAttribute("aria-expanded", "true");
@@ -358,24 +361,22 @@ function syncDrawerContent() {
     dom.drawerCustomInput.disabled = false;
     dom.btnDrawerAddCustom.disabled = false;
 
-    // Custom chips with 1-click Live Sketchfab 3D Lookup!
     dom.drawerCustomList.innerHTML = ans.customItems
       .map((c) => {
         const rec = buildCustomItemRecord(c, q);
-        const linkedBadge = c.linked3d ? " · 3D Linked ✓" : "";
         return `
           <div class="drawer-source-item" style="width:100%;">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
               <strong>${escapeHtml(c.label)}</strong>
               <div style="display:flex;gap:6px;">
                 <button type="button" class="mini-btn" style="min-height:30px;padding:0 9px;font-size:0.72rem;" data-find-3d-id="${escapeHtml(c.id)}">🔍 Find 3D</button>
-                <button type="button" class="mini-btn" style="min-height:30px;padding:0 9px;font-size:0.72rem;" data-remove-custom="${escapeHtml(c.id)}" aria-label="Remove">✕</button>
+                <button type="button" class="mini-btn" style="min-height:30px;padding:0 9px;font-size:0.72rem;" data-remove-custom="${escapeHtml(c.id)}">✕</button>
               </div>
             </div>
             <div class="meta-pill-row">
               <span class="meta-pill">${escapeHtml(rec.meta.domain)}</span>
               <span class="meta-pill">${escapeHtml(rec.meta.category)}</span>
-              <span class="meta-pill">${escapeHtml(rec.meta.object_type)}${linkedBadge}</span>
+              <span class="meta-pill">${escapeHtml(rec.meta.object_type)}${c.linked3d ? " · 3D ✓" : ""}</span>
               ${(rec.meta.visual_attributes || []).map((a) => `<span class="meta-pill">${escapeHtml(a)}</span>`).join("")}
             </div>
             <div id="live-3d-box-${escapeHtml(c.id)}" class="live-3d-results"></div>
@@ -383,30 +384,33 @@ function syncDrawerContent() {
       })
       .join("");
 
-    // 3D Model & Automated Metadata Summary for current picks
     const pickedObjs = [
       ...ans.selectedIds.filter((id) => ITEMS[id]).map((id) => ITEMS[id]),
       ...ans.customItems.map((c) => buildCustomItemRecord(c, q))
     ];
     if (!pickedObjs.length) {
-      dom.drawerSources.innerHTML = `<div class="field-help">Select an object to view its automated metadata tags and real 3D model links.</div>`;
+      dom.drawerSources.innerHTML = `<div class="field-help">Pick an object to see its automated metadata tags and 3D source links.</div>`;
     } else {
       dom.drawerSources.innerHTML = pickedObjs
         .map((obj) => {
-          const badgeLabel = obj.status === "verified_3d" ? "Downloadable 3D Ready" : "Nano Banana Fallback";
+          const badge =
+            obj.status === "verified_3d"
+              ? "3D Model Ready"
+              : obj.status === "banner_plaque"
+              ? "3D Reading Banner"
+              : "Nano Banana / Banner";
           return `
             <div class="drawer-source-item">
-              <div><strong>${escapeHtml(obj.label)}</strong> <span class="source-badge ${obj.status}">${badgeLabel}</span></div>
+              <div><strong>${escapeHtml(obj.label)}</strong> <span class="source-badge ${obj.status === "banner_plaque" ? "verified_3d" : obj.status}">${badge}</span></div>
               <div class="meta-pill-row">
                 <span class="meta-pill">${escapeHtml(obj.meta.domain)}</span>
-                <span class="meta-pill">${escapeHtml(obj.meta.category)} → ${escapeHtml(obj.meta.subcategory)}</span>
                 <span class="meta-pill">${escapeHtml(obj.meta.object_type)}</span>
                 <span class="meta-pill">pool:${escapeHtml(obj.meta.puzzle_complexity)}</span>
               </div>
-              <div class="field-help">${escapeHtml(obj.bestPlatform)}${obj.assetLicense ? ` · ${escapeHtml(obj.assetLicense)}` : ""}${obj.faceCount ? ` · ${Number(obj.faceCount).toLocaleString()} faces` : ""}</div>
+              <div class="field-help">${escapeHtml(obj.bestPlatform)}${obj.assetLicense ? ` · ${escapeHtml(obj.assetLicense)}` : ""}</div>
               <div class="source-links">
-                <a class="source-link" href="${escapeHtml(obj.sketchfabUrl)}" target="_blank" rel="noopener">Sketchfab 3D ↗</a>
-                <a class="source-link" href="${escapeHtml(obj.fabUrl)}" target="_blank" rel="noopener">Fab ↗</a>
+                ${obj.assetUrl ? `<a class="source-link" href="${escapeHtml(obj.assetUrl)}" target="_blank" rel="noopener">Get 3D ↗</a>` : ""}
+                <a class="source-link" href="${escapeHtml(obj.sketchfabUrl)}" target="_blank" rel="noopener">Sketchfab ↗</a>
                 <a class="source-link" href="${escapeHtml(obj.polyHavenUrl)}" target="_blank" rel="noopener">Poly Haven ↗</a>
               </div>
             </div>`;
@@ -414,17 +418,16 @@ function syncDrawerContent() {
         .join("");
     }
   } else {
-    dom.drawerQTitle.textContent = state.phase === "showdown" ? "P-01 · Prioritization Showdown" : "Interview Overview";
+    dom.drawerQTitle.textContent = state.phase === "showdown" ? "P-01 · Prioritization" : "Overview";
     dom.drawerProbe.textContent = PROTOCOL_META.p01Text;
     dom.drawerNotes.value = "";
     dom.drawerNotes.disabled = true;
     dom.drawerCustomInput.disabled = true;
     dom.btnDrawerAddCustom.disabled = true;
     dom.drawerCustomList.innerHTML = "";
-    dom.drawerSources.innerHTML = `<div class="field-help">Full 3D catalog links & metadata tags appear on the Finish screen and in Google Sheets.</div>`;
+    dom.drawerSources.innerHTML = `<div class="field-help">Full 3D catalog links & metadata appear on Finish and in Google Sheets.</div>`;
   }
 
-  // Jump pills
   const list = getQuestionList();
   dom.drawerJumpGrid.innerHTML =
     list
@@ -446,11 +449,11 @@ async function handleLiveFind3D(customId) {
   if (!cust) return;
   const box = document.getElementById(`live-3d-box-${customId}`);
   if (!box) return;
-  box.innerHTML = `<div class="field-help">Searching Sketchfab downloadable 3D models for "${escapeHtml(cust.label)}"...</div>`;
+  box.innerHTML = `<div class="field-help">Searching Sketchfab for "${escapeHtml(cust.label)}"...</div>`;
   try {
     const hits = await searchLiveSketchfab3D(cust.label, 3);
     if (!hits.length) {
-      box.innerHTML = `<div class="field-help">No clean downloadable 3D model found — automatically flagged for Nano Banana → Image-to-3D fallback.</div>`;
+      box.innerHTML = `<div class="field-help">No downloadable 3D mesh found — use a 3D Reading Banner or Nano Banana fallback.</div>`;
       return;
     }
     box.innerHTML = hits
@@ -460,7 +463,7 @@ async function handleLiveFind3D(customId) {
           ${h.thumbUrl ? `<img src="${escapeHtml(h.thumbUrl)}" alt="" />` : ""}
           <div class="live-3d-info">
             <div class="live-3d-title">${escapeHtml(h.title)}</div>
-            <div class="field-help">${escapeHtml(h.license)}${h.faceCount ? ` · ${Number(h.faceCount).toLocaleString()} faces` : ""}</div>
+            <div class="field-help">${escapeHtml(h.license)}</div>
             <div style="display:flex;gap:6px;margin-top:4px;">
               <button type="button" class="mini-btn" style="min-height:28px;padding:0 8px;font-size:0.72rem;" data-link-hit="${i}">Link 3D ✓</button>
               <a class="source-link" href="${escapeHtml(h.assetUrl)}" target="_blank" rel="noopener">View ↗</a>
@@ -481,12 +484,12 @@ async function handleLiveFind3D(customId) {
       });
     });
   } catch (_) {
-    box.innerHTML = `<div class="field-help">Could not reach Sketchfab right now. Nano Banana fallback prompt is still saved automatically.</div>`;
+    box.innerHTML = `<div class="field-help">Could not reach Sketchfab right now.</div>`;
   }
 }
 
 // ---- Custom "Something Else" Modal ----
-function openCustomModal(title = "Tell us what you like", sub = "Type a word or two — it is categorized automatically.") {
+function openCustomModal(title = "Type your own", sub = "Enter a word or name.") {
   dom.customModalTitle.textContent = title;
   dom.customModalSub.textContent = sub;
   dom.customModalInput.value = "";
@@ -514,9 +517,10 @@ function addCustomAnswerToCurrentQuestion(text) {
       linked3d: null
     });
     soundEngine.play(autoMeta.sfx || q.sfx || "tap");
-    showToast(`Added "${clean}" (${autoMeta.category})`);
+    showToast(`Added "${clean}"`);
   }
   ans.status = "answered";
+  state.showSecondPickNudge = false;
   render();
   if (!dom.interviewerDrawer.hidden) syncDrawerContent();
 }
@@ -534,77 +538,79 @@ function updateChrome() {
     const q = getCurrentQuestion();
     const total = list.length + 1;
     const pct = Math.round(((state.questionIndex + 1) / total) * 100);
-    dom.sectionPill.textContent = q.sectionNum === 0 ? "Brief Background" : `Section ${q.sectionNum} of 5 · ${q.sectionTitle}`;
-    dom.progressLabel.textContent = `${q.id} (${state.questionIndex + 1} of ${list.length})`;
+    dom.sectionPill.textContent = q.sectionNum === 0 ? "Pre-Content" : `Section ${q.sectionNum} of 5`;
+    dom.progressLabel.textContent = `${state.questionIndex + 1} / ${list.length}`;
     dom.progressFill.style.width = `${pct}%`;
 
     const ans = ensureAnswer(q.id);
     const count = ans.selectedIds.length + ans.customItems.length;
-    dom.footCenter.textContent = count > 0 ? `${count} chosen` : "Tap any picture you like, or Skip";
-    dom.btnNext.textContent = state.questionIndex === list.length - 1 ? "Pick Top Favorites →" : "Next →";
+    dom.footCenter.textContent = count > 0 ? `${count} picked` : "";
+    dom.btnNext.textContent = state.questionIndex === list.length - 1 ? "Top Favorites →" : "Next →";
     dom.btnNext.classList.toggle("nav-btn-avocado", count > 0);
     dom.btnNext.classList.toggle("nav-btn-primary", count === 0);
   } else if (state.phase === "showdown") {
-    dom.sectionPill.textContent = "Final Step · P-01";
-    dom.progressLabel.textContent = "Choosing Top 2–3 Puzzles";
+    dom.sectionPill.textContent = "Final Step";
+    dom.progressLabel.textContent = "Top 2–3 Puzzles";
     dom.progressFill.style.width = "96%";
   }
 }
 
-// ---- Phase 1: Ultra-Clean Interviewer-Only Setup Screen ----
+// ---- Phase 1: Condensed Setup Screen with Top-Right "+ Pre-Content" Pitch Toggle ----
 function renderSetup() {
   const currentEndpoint = getEndpoint();
   const pendingCount = syncClient.pending().length;
 
   dom.stage.innerHTML = `
     <section class="setup-shell" aria-label="Interviewer setup">
-      <div class="setup-banner">
-        <span class="setup-badge">Interviewer Setup · Before Co-Viewing</span>
+      <div class="setup-top-row">
+        <span class="field-help" style="font-weight:700;">Interviewer Setup</span>
+        <button id="btn-precontent-toggle" type="button" class="precontent-pill ${state.includeBackground ? "is-on" : ""}" aria-pressed="${state.includeBackground}" title="Include B-01–B-03 background questions before A1">
+          ${state.includeBackground ? "✓ Pre-Content (B-01–B-03)" : "+ Pre-Content"}
+        </button>
+      </div>
+
+      <div class="setup-header-center">
         <h1 class="setup-title">Participant Preference Interview</h1>
-        <p class="setup-sub">Enter session details below. Only the visual preference interview is co-viewed with the participant.</p>
       </div>
 
       <form id="setup-form" class="form-grid" novalidate>
         <div class="field">
           <label for="f-pid">Participant ID *</label>
-          <input id="f-pid" type="text" required placeholder="e.g., P001" value="${escapeHtml(state.participantId)}" autocomplete="off" />
+          <input id="f-pid" type="text" required placeholder="P001" value="${escapeHtml(state.participantId)}" autocomplete="off" />
         </div>
 
         <div class="field">
-          <label for="f-date">Interview Date *</label>
+          <label for="f-date">Date *</label>
           <input id="f-date" type="date" required value="${escapeHtml(state.interviewDate)}" />
         </div>
 
         <div class="field">
-          <label for="f-initials">Interviewer Initials *</label>
-          <input id="f-initials" type="text" required maxlength="8" placeholder="e.g., BK" value="${escapeHtml(state.interviewerInitials)}" autocomplete="off" />
+          <label for="f-initials">Initials *</label>
+          <input id="f-initials" type="text" required maxlength="8" placeholder="BK" value="${escapeHtml(state.interviewerInitials)}" autocomplete="off" />
         </div>
 
         <div class="field">
-          <label for="f-mode">Session Mode</label>
+          <label for="f-mode">Mode</label>
           <select id="f-mode">
-            <option value="study" ${state.mode === "study" ? "selected" : ""}>Study (Save to Google Sheet)</option>
+            <option value="study" ${state.mode === "study" ? "selected" : ""}>Study</option>
             <option value="practice" ${state.mode === "practice" ? "selected" : ""}>Practice / Demo</option>
           </select>
         </div>
 
         <label class="check-card field-full">
           <input id="f-consent" type="checkbox" ${state.consentConfirmed ? "checked" : ""} />
-          <div>
-            <div class="check-card-title">Interviewer confirmation: Consent &amp; eligibility completed (Form S)</div>
-            <div class="check-card-desc">Private to the interviewer. Written/entered answers only; no audio or video recording.</div>
-          </div>
+          <div class="check-card-title">Consent &amp; eligibility confirmed (Form S)</div>
         </label>
 
         ${
           pendingCount > 0
-            ? `<div class="status-pill is-warn field-full">${pendingCount} session(s) queued offline. <button id="btn-flush-queue" class="mini-btn" type="button" style="margin-left:8px;min-height:34px;">Sync Now</button></div>`
+            ? `<div class="status-pill is-warn field-full">${pendingCount} offline session(s) queued. <button id="btn-flush-queue" class="mini-btn" type="button" style="margin-left:8px;min-height:32px;">Sync</button></div>`
             : ""
         }
 
         <div class="field-full" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:4px;">
-          <details class="setup-details" style="flex:1;min-width:220px;">
-            <summary>Sheet connection ${currentEndpoint ? "(Connected ✓)" : "(Not set)"}</summary>
+          <details class="setup-details" style="flex:1;min-width:190px;">
+            <summary>Sheet ${currentEndpoint ? "✓" : "(not set)"}</summary>
             <div class="setup-details-body">
               <div class="endpoint-row">
                 <input id="f-endpoint" type="url" placeholder="https://script.google.com/macros/s/.../exec" value="${escapeHtml(currentEndpoint)}" />
@@ -612,16 +618,23 @@ function renderSetup() {
                 <button id="btn-test-endpoint" class="mini-btn" type="button">Test</button>
               </div>
               <div id="endpoint-status" class="status-pill ${currentEndpoint ? "is-ok" : "is-warn"}">
-                ${currentEndpoint ? "Connected to study Google Sheet." : "Paste your Apps Script /exec URL to enable auto-sync."}
+                ${currentEndpoint ? "Connected to Google Sheet." : "Paste Apps Script /exec URL."}
               </div>
             </div>
           </details>
 
-          <button type="submit" class="nav-btn nav-btn-avocado nav-btn-lg">Start Co-Viewed Interview →</button>
+          <button type="submit" class="nav-btn nav-btn-avocado nav-btn-lg">Start →</button>
         </div>
       </form>
     </section>
   `;
+
+  document.getElementById("btn-precontent-toggle").addEventListener("click", () => {
+    state.includeBackground = !state.includeBackground;
+    soundEngine.play("tap");
+    showToast(state.includeBackground ? "Pre-Content (B-01–B-03) included" : "Preference Interview only (A1 + P-01)");
+    renderSetup();
+  });
 
   const form = document.getElementById("setup-form");
   const statusEl = document.getElementById("endpoint-status");
@@ -629,18 +642,13 @@ function renderSetup() {
 
   document.getElementById("btn-save-endpoint").addEventListener("click", () => {
     const res = saveEndpoint(endpointInput.value);
-    if (res.ok) {
-      statusEl.className = `status-pill ${res.cleared ? "is-warn" : "is-ok"}`;
-      statusEl.textContent = res.cleared ? "Cleared saved URL." : "Saved Google Sheet URL.";
-    } else {
-      statusEl.className = "status-pill is-err";
-      statusEl.textContent = res.error;
-    }
+    statusEl.className = `status-pill ${res.ok ? (res.cleared ? "is-warn" : "is-ok") : "is-err"}`;
+    statusEl.textContent = res.ok ? (res.cleared ? "Cleared URL." : "Saved URL.") : res.error;
   });
 
   document.getElementById("btn-test-endpoint").addEventListener("click", async () => {
     statusEl.className = "status-pill is-warn";
-    statusEl.textContent = "Testing connection...";
+    statusEl.textContent = "Testing...";
     const res = await testEndpointHealth(endpointInput.value);
     if (res.ok) {
       saveEndpoint(endpointInput.value);
@@ -666,12 +674,12 @@ function renderSetup() {
     const date = document.getElementById("f-date").value.trim();
     const initials = document.getElementById("f-initials").value.trim().toUpperCase();
     if (!pid) {
-      showToast("Please enter a Participant ID.");
+      showToast("Enter Participant ID");
       document.getElementById("f-pid").focus();
       return;
     }
     if (!initials) {
-      showToast("Please enter Interviewer Initials.");
+      showToast("Enter Initials");
       document.getElementById("f-initials").focus();
       return;
     }
@@ -686,37 +694,25 @@ function renderSetup() {
   });
 }
 
-// ---- Phase 2: Co-Viewed Welcome Screen ----
+// ---- Phase 2: Minimal Center-Aligned Start Screen ----
 function renderWelcome() {
-  const sampleIds = ["apple_pie", "pickup_truck", "golden_retriever", "lighthouse"];
   dom.stage.innerHTML = `
-    <section class="welcome-card">
-      <h1 class="welcome-title">Let's design your 3D puzzles</h1>
-      <p class="welcome-lead">
-        We will look at real 3D pictures together. Tap anything you enjoy — you can spin objects in 3D, skip any question, or take a break anytime.
-      </p>
+    <section class="welcome-card" style="max-width:640px;padding:44px 30px;gap:24px;">
+      <h1 class="welcome-title">Let's design your 3D puzzle</h1>
+      <p class="welcome-lead">Tap anything you enjoy.</p>
 
-      <div class="welcome-preview-strip" aria-hidden="true">
-        ${sampleIds
-          .map((id) => {
-            const it = ITEMS[id];
-            return `<img class="welcome-thumb" src="${escapeHtml(it.image)}" onerror="this.src='${escapeHtml(it.fallbackImage)}'" alt="" />`;
-          })
-          .join("")}
-      </div>
-
-      <button id="btn-begin-interview" class="nav-btn nav-btn-avocado nav-btn-lg" type="button">
-        Begin Together →
+      <button id="btn-begin-interview" class="nav-btn nav-btn-avocado nav-btn-lg" type="button" style="min-width:220px;">
+        Start →
       </button>
 
-      <details class="read-aloud-box">
-        <summary>Interviewer: Read-aloud introduction script (Appendix A1)</summary>
+      <details class="read-aloud-box" style="margin-top:8px;">
+        <summary>Read-aloud script (Appendix A1)</summary>
         <p>${escapeHtml(PROTOCOL_META.introScript)}</p>
-        ${state.includeBackground ? `<p><strong>Background intro (Section B):</strong> ${escapeHtml(PROTOCOL_META.bgIntroScript)}</p>` : ""}
+        ${state.includeBackground ? `<p><strong>Pre-Content (Section B):</strong> ${escapeHtml(PROTOCOL_META.bgIntroScript)}</p>` : ""}
       </details>
 
-      <button id="btn-back-setup" class="nav-btn nav-btn-ghost" type="button" style="min-height:40px;font-size:0.84rem;">
-        ← Back to Setup (${escapeHtml(state.participantId)})
+      <button id="btn-back-setup" class="nav-btn nav-btn-ghost" type="button" style="min-height:38px;font-size:0.82rem;">
+        ← Setup (${escapeHtml(state.participantId)})
       </button>
     </section>
   `;
@@ -729,8 +725,8 @@ function renderWelcome() {
     }
     state.phase = "question";
     state.questionIndex = 0;
-    state.activeCategoryId = null;
     state.page = 0;
+    state.showSecondPickNudge = false;
     soundEngine.play("place");
     render();
   });
@@ -741,7 +737,7 @@ function renderWelcome() {
   });
 }
 
-// ---- Phase 3: Clean Image + Title Cards (Strictly <= 4 per Screen + Optional 360° 3D Spin) ----
+// ---- Phase 3: Unified Flat 3-Card + "Not here →" Deck (Zero Chips, Single Back Button!) ----
 function renderQuestion() {
   const q = getCurrentQuestion();
   if (!q) {
@@ -749,280 +745,161 @@ function renderQuestion() {
     return;
   }
   const ans = ensureAnswer(q.id);
-  const selectedChipsHtml = buildSelectedChipsHtml(q, ans);
 
-  if (q.kind === "choice_paged" || q.kind === "choice_multi_custom") {
-    renderBackgroundQuestion(q, ans, selectedChipsHtml);
+  if (q.kind === "choice_single" || q.kind === "choice_multi") {
+    renderBackgroundQuestion(q, ans);
     return;
   }
 
-  let bodyHtml = "";
-  let crumbHtml = "";
-  let underGridHtml = "";
+  const allItemIds = q.items || [];
+  const perPage = 3;
+  const totalPages = Math.max(1, Math.ceil(allItemIds.length / perPage));
+  const page = Math.min(state.page, totalPages - 1);
+  const sliceIds = allItemIds.slice(page * perPage, page * perPage + perPage);
+  const hasMore = page < totalPages - 1;
+  ans.pagesViewed = Math.max(ans.pagesViewed || 1, page + 1);
 
-  if (q.mode === "funnel" && !state.activeCategoryId) {
-    const cats = q.categories;
-    const perPage = 3;
-    const totalPages = Math.max(1, Math.ceil(cats.length / perPage));
-    const page = Math.min(state.page, totalPages - 1);
-    const slice = cats.slice(page * perPage, page * perPage + perPage);
-    const hasMore = page < totalPages - 1;
+  const pickCount = ans.selectedIds.length + ans.customItems.length;
+  const targetPicks = q.targetPicks || 1;
 
-    if (page > 0) {
-      crumbHtml = `
-        <div class="crumb-bar">
-          <button type="button" class="crumb-back-btn" id="btn-prev-page">← Earlier choices</button>
-          <span class="crumb-tag">${page + 1} of ${totalPages}</span>
-        </div>`;
-    }
-
-    const cardsHtml = slice
-      .map(
-        (cat) => `
-        <button type="button" class="visual-card" data-cat-id="${escapeHtml(cat.id)}">
-          <div class="visual-card-media">
-            <img src="${escapeHtml(cat.image)}" alt="${escapeHtml(cat.label)}" loading="eager" />
-          </div>
-          <div class="visual-card-title">${escapeHtml(cat.label)}</div>
-        </button>`
-      )
-      .join("");
-
-    const fourthCardHtml = hasMore
-      ? `
-        <button type="button" class="visual-card visual-card-action" id="btn-not-here">
-          <div class="action-circle" aria-hidden="true">→</div>
-          <div class="visual-card-title">Not here</div>
-        </button>`
-      : `
-        <button type="button" class="visual-card visual-card-action visual-card-custom" id="btn-something-else">
-          <div class="action-circle" aria-hidden="true">✎</div>
-          <div class="visual-card-title">Something else</div>
-        </button>`;
-
-    bodyHtml = `<div class="choice-grid">${cardsHtml}${fourthCardHtml}</div>`;
-    if (hasMore) {
-      underGridHtml = `
-        <div class="under-grid-bar">
-          <button type="button" class="pill-action-btn" id="btn-quick-custom">✎ Something else</button>
-        </div>`;
-    }
-  } else {
-    let itemIds = [];
-    let activeCat = null;
-    if (q.mode === "funnel") {
-      activeCat = q.categories.find((c) => c.id === state.activeCategoryId);
-      itemIds = activeCat ? activeCat.items : [];
-      crumbHtml = `
-        <div class="crumb-bar">
-          <button type="button" class="crumb-back-btn" id="btn-back-categories">← All categories</button>
-          <span class="crumb-tag">${escapeHtml(activeCat ? activeCat.label : "")}</span>
-        </div>`;
-    } else {
-      itemIds = q.items || [];
-    }
-
-    let sliceIds = [];
-    let showFourthMore = false;
-    let showFourthCustom = false;
-    let totalPages = 1;
-    let page = 0;
-
-    if (itemIds.length <= 3) {
-      sliceIds = itemIds;
-      showFourthCustom = true;
-    } else if (itemIds.length === 4) {
-      sliceIds = itemIds;
-      underGridHtml = `
-        <div class="under-grid-bar">
-          <button type="button" class="pill-action-btn" id="btn-quick-custom">✎ Something else</button>
-        </div>`;
-    } else {
-      const perPage = 3;
-      totalPages = Math.ceil(itemIds.length / perPage);
-      page = Math.min(state.page, totalPages - 1);
-      sliceIds = itemIds.slice(page * perPage, page * perPage + perPage);
-      showFourthMore = page < totalPages - 1;
-      showFourthCustom = !showFourthMore;
-      if (page > 0) {
-        crumbHtml += `
-          <div class="crumb-bar">
-            <button type="button" class="crumb-back-btn" id="btn-prev-page">← Earlier choices</button>
-            <span class="crumb-tag">${page + 1} of ${totalPages}</span>
-          </div>`;
-      }
-      if (showFourthMore) {
-        underGridHtml = `
-          <div class="under-grid-bar">
-            <button type="button" class="pill-action-btn" id="btn-quick-custom">✎ Something else</button>
-          </div>`;
-      }
-    }
-
-    const cardsHtml = sliceIds
-      .map((id) => {
-        const obj = ITEMS[id];
-        if (!obj) return "";
-        const override = q.itemLabelsOverride && q.itemLabelsOverride[id];
-        const label = override ? override.label : obj.label;
-        const selected = ans.selectedIds.includes(id);
-        const spinBtn = obj.embedUrl
-          ? `<span class="btn-spin-3d" role="button" tabindex="0" data-spin-id="${escapeHtml(id)}" title="Spin 3D model">3D ↻</span>`
-          : "";
-        return `
-          <button type="button" class="visual-card ${selected ? "is-selected" : ""}" data-item-id="${escapeHtml(id)}" aria-pressed="${selected}">
-            ${spinBtn}
-            ${selected ? `<span class="visual-card-badge">✓ Chosen</span>` : ""}
-            <div class="visual-card-media">
-              <img src="${escapeHtml(obj.image)}" onerror="this.src='${escapeHtml(obj.fallbackImage)}'" alt="${escapeHtml(label)}" loading="eager" />
-            </div>
-            <div class="visual-card-title">${escapeHtml(label)}</div>
-          </button>`;
-      })
-      .join("");
-
-    let fourthHtml = "";
-    if (showFourthMore) {
-      fourthHtml = `
-        <button type="button" class="visual-card visual-card-action" id="btn-not-here">
-          <div class="action-circle" aria-hidden="true">→</div>
-          <div class="visual-card-title">Not here</div>
-        </button>`;
-    } else if (showFourthCustom) {
-      fourthHtml = `
-        <button type="button" class="visual-card visual-card-action visual-card-custom" id="btn-something-else">
-          <div class="action-circle" aria-hidden="true">✎</div>
-          <div class="visual-card-title">Something else</div>
-        </button>`;
-    }
-
-    const totalCards = sliceIds.length + (fourthHtml ? 1 : 0);
-    const gridClass = totalCards === 3 ? "choice-grid is-three" : "choice-grid";
-    bodyHtml = `<div class="${gridClass}">${cardsHtml}${fourthHtml}</div>`;
+  // Upfront + dynamic pick feedback pill
+  let cueHtml = "";
+  if (targetPicks >= 2) {
+    const cueText =
+      pickCount === 0
+        ? "Pick 1 or 2"
+        : pickCount === 1
+        ? "1 picked · pick 1 more or tap Next"
+        : `${pickCount} picked ✓`;
+    cueHtml = `<span class="pick-cue-pill ${pickCount >= 2 ? "is-complete" : ""}">${escapeHtml(cueText)}</span>`;
+  } else if (pickCount > 0) {
+    cueHtml = `<span class="pick-cue-pill is-complete">${pickCount} picked ✓</span>`;
   }
+
+  // Gentle inline second-pick nudge (triggered only when tapping Next with 1 pick on a 2-pick question)
+  const nudgeHtml = state.showSecondPickNudge
+    ? `
+      <div class="nudge-bar" role="status">
+        <div class="nudge-text">Great choice! Would you like to pick one more?</div>
+        <div class="nudge-actions">
+          <button type="button" class="nav-btn nav-btn-secondary" id="btn-nudge-more" style="min-height:46px;padding:0 18px;">Pick 1 More</button>
+          <button type="button" class="nav-btn nav-btn-avocado" id="btn-nudge-continue" style="min-height:46px;padding:0 20px;">Move On →</button>
+        </div>
+      </div>`
+    : "";
+
+  const cardsHtml = sliceIds
+    .map((id) => {
+      const obj = ITEMS[id];
+      if (!obj) return "";
+      const label = (q.itemLabelsOverride && q.itemLabelsOverride[id]) || obj.label;
+      const pickPos = ans.selectedIds.indexOf(id);
+      const selected = pickPos >= 0;
+      const spinBtn = obj.embedUrl
+        ? `<span class="btn-spin-3d" role="button" tabindex="0" data-spin-id="${escapeHtml(id)}" title="Spin in 3D">3D ↻</span>`
+        : "";
+      const badgeText = selected ? (targetPicks >= 2 ? `✓ #${pickPos + 1}` : "✓") : "";
+      return `
+        <button type="button" class="visual-card ${selected ? "is-selected" : ""}" data-item-id="${escapeHtml(id)}" aria-pressed="${selected}">
+          ${spinBtn}
+          ${selected ? `<span class="visual-card-badge">${badgeText}</span>` : ""}
+          ${renderItemVisual(obj, label)}
+          ${obj.kind === "banner" ? "" : `<div class="visual-card-title">${escapeHtml(label)}</div>`}
+        </button>`;
+    })
+    .join("");
+
+  // Strictly 4th tile: "Not here →" while more pages exist; "Something else" on final page!
+  const fourthCardHtml = hasMore
+    ? `
+      <button type="button" class="visual-card visual-card-action" id="btn-not-here">
+        <div class="action-circle" aria-hidden="true">→</div>
+        <div class="visual-card-title">Not here</div>
+      </button>`
+    : `
+      <button type="button" class="visual-card visual-card-action visual-card-custom" id="btn-something-else">
+        <div class="action-circle" aria-hidden="true">✎</div>
+        <div class="visual-card-title">Something else</div>
+      </button>`;
 
   dom.stage.innerHTML = `
     <section class="card-screen">
       <div class="question-header">
         <h1 class="question-title">${escapeHtml(q.text)}</h1>
-        ${crumbHtml}
+        ${cueHtml}
       </div>
 
-      ${selectedChipsHtml}
-      ${bodyHtml}
-      ${underGridHtml}
+      ${nudgeHtml}
+
+      <div class="choice-grid">
+        ${cardsHtml}
+        ${fourthCardHtml}
+      </div>
     </section>
   `;
 
-  bindQuestionEvents(q, ans);
+  bindQuestionEvents(q, ans, hasMore);
 }
 
-function renderBackgroundQuestion(q, ans, selectedChipsHtml) {
+function renderBackgroundQuestion(q, ans) {
   const opts = q.options || [];
-  let slice = opts;
-  let hasMore = false;
-  let page = 0;
-  let totalPages = 1;
-
-  if (opts.length > 4) {
-    const perPage = 3;
-    totalPages = Math.ceil(opts.length / perPage);
-    page = Math.min(state.page, totalPages - 1);
-    slice = opts.slice(page * perPage, page * perPage + perPage);
-    hasMore = page < totalPages - 1;
-  }
-
-  const crumbHtml =
-    page > 0
-      ? `<div class="crumb-bar"><button type="button" class="crumb-back-btn" id="btn-prev-page">← Earlier choices</button><span class="crumb-tag">${page + 1} of ${totalPages}</span></div>`
-      : "";
+  const perPage = opts.length > 4 ? 3 : 4;
+  const totalPages = Math.max(1, Math.ceil(opts.length / perPage));
+  const page = Math.min(state.page, totalPages - 1);
+  const slice = opts.slice(page * perPage, page * perPage + perPage);
+  const hasMore = page < totalPages - 1;
 
   const cardsHtml = slice
     .map((opt) => {
       const selected = ans.selectedIds.includes(opt.id);
       return `
         <button type="button" class="visual-card text-choice-card ${selected ? "is-selected" : ""}" data-bg-opt="${escapeHtml(opt.id)}" aria-pressed="${selected}">
-          ${selected ? `<span class="visual-card-badge">✓ Chosen</span>` : ""}
+          ${selected ? `<span class="visual-card-badge">✓</span>` : ""}
           <div class="visual-card-title">${escapeHtml(opt.label)}</div>
         </button>`;
     })
     .join("");
 
-  const moreCard = hasMore
+  const fourthHtml = hasMore
     ? `
       <button type="button" class="visual-card visual-card-action text-choice-card" id="btn-not-here">
-        <div class="visual-card-title">More choices →</div>
+        <div class="visual-card-title">Not here →</div>
       </button>`
     : "";
-
-  const underHtml =
-    q.kind === "choice_multi_custom"
-      ? `<div class="under-grid-bar"><button type="button" class="pill-action-btn" id="btn-quick-custom">✎ Something else</button></div>`
-      : "";
 
   dom.stage.innerHTML = `
     <section class="card-screen">
       <div class="question-header">
         <h1 class="question-title">${escapeHtml(q.text)}</h1>
-        ${crumbHtml}
       </div>
-      ${selectedChipsHtml}
-      <div class="choice-grid">${cardsHtml}${moreCard}</div>
-      ${underHtml}
+      <div class="choice-grid">${cardsHtml}${fourthHtml}</div>
     </section>
   `;
 
   dom.stage.querySelectorAll("[data-bg-opt]").forEach((btn) => {
     btn.addEventListener("click", () => {
       const id = btn.dataset.bgOpt;
-      if (q.kind === "choice_paged") {
+      if (q.kind === "choice_single") {
         ans.selectedIds = [id];
       } else {
         const idx = ans.selectedIds.indexOf(id);
         if (idx >= 0) ans.selectedIds.splice(idx, 1);
         else ans.selectedIds.push(id);
       }
-      ans.status = ans.selectedIds.length || ans.customItems.length ? "answered" : "unanswered";
+      ans.status = ans.selectedIds.length ? "answered" : "unanswered";
       soundEngine.play("tap");
       render();
     });
   });
 
-  bindCommonQuestionNavEvents(q, ans);
-}
-
-function buildSelectedChipsHtml(q, ans) {
-  const chips = [];
-  for (const id of ans.selectedIds) {
-    if (ITEMS[id]) {
-      const override = q.itemLabelsOverride && q.itemLabelsOverride[id];
-      const label = override ? override.label : ITEMS[id].label;
-      chips.push(`
-        <span class="picked-chip">
-          <img src="${escapeHtml(ITEMS[id].image)}" onerror="this.src='${escapeHtml(ITEMS[id].fallbackImage)}'" alt="" />
-          ${escapeHtml(label)}
-          <button type="button" data-unpick-id="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(label)}">✕</button>
-        </span>`);
-    } else if (q.options) {
-      const opt = q.options.find((o) => o.id === id);
-      if (opt) {
-        chips.push(`
-          <span class="picked-chip">
-            ${escapeHtml(opt.label)}
-            <button type="button" data-unpick-id="${escapeHtml(id)}" aria-label="Remove ${escapeHtml(opt.label)}">✕</button>
-          </span>`);
-      }
-    }
+  const notHere = document.getElementById("btn-not-here");
+  if (notHere) {
+    notHere.addEventListener("click", () => {
+      state.page += 1;
+      soundEngine.play("tap");
+      render();
+    });
   }
-  for (const cust of ans.customItems) {
-    const thumb = cust.linked3d && cust.linked3d.thumbUrl ? `<img src="${escapeHtml(cust.linked3d.thumbUrl)}" alt="" />` : "✎ ";
-    chips.push(`
-      <span class="picked-chip">
-        ${thumb}${escapeHtml(cust.label)}
-        <button type="button" data-unpick-custom="${escapeHtml(cust.id)}" aria-label="Remove ${escapeHtml(cust.label)}">✕</button>
-      </span>`);
-  }
-  return chips.length ? `<div class="selected-strip">${chips.join("")}</div>` : "";
 }
 
 function toggleItemPick(q, ans, id) {
@@ -1036,26 +913,12 @@ function toggleItemPick(q, ans, id) {
     soundEngine.play(sfx);
   }
   ans.status = ans.selectedIds.length || ans.customItems.length ? "answered" : "unanswered";
+  state.showSecondPickNudge = false;
   render();
   if (!dom.interviewerDrawer.hidden) syncDrawerContent();
 }
 
-function bindQuestionEvents(q, ans) {
-  dom.stage.querySelectorAll("[data-cat-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const catId = btn.dataset.catId;
-      const cat = q.categories.find((c) => c.id === catId);
-      state.activeCategoryId = catId;
-      state.page = 0;
-      if (cat && !ans.categoryPath.includes(cat.label)) {
-        ans.categoryPath.push(cat.label);
-      }
-      soundEngine.play("tap");
-      render();
-    });
-  });
-
-  // 360° 3D Spin button inside cards
+function bindQuestionEvents(q, ans, hasMore) {
   dom.stage.querySelectorAll("[data-spin-id]").forEach((spinEl) => {
     const triggerSpin = (e) => {
       e.preventDefault();
@@ -1064,9 +927,7 @@ function bindQuestionEvents(q, ans) {
       const obj = ITEMS[id];
       if (!obj) return;
       open3DPreviewModal(obj, () => {
-        if (!ans.selectedIds.includes(id)) {
-          toggleItemPick(q, ans, id);
-        }
+        if (!ans.selectedIds.includes(id)) toggleItemPick(q, ans, id);
         close3DPreviewModal();
       });
     };
@@ -1077,72 +938,48 @@ function bindQuestionEvents(q, ans) {
   });
 
   dom.stage.querySelectorAll("[data-item-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      toggleItemPick(q, ans, btn.dataset.itemId);
-    });
+    btn.addEventListener("click", () => toggleItemPick(q, ans, btn.dataset.itemId));
   });
 
-  const backCatBtn = document.getElementById("btn-back-categories");
-  if (backCatBtn) {
-    backCatBtn.addEventListener("click", () => {
-      state.activeCategoryId = null;
-      state.page = 0;
-      soundEngine.play("tap");
-      render();
-    });
-  }
-
-  bindCommonQuestionNavEvents(q, ans);
-}
-
-function bindCommonQuestionNavEvents(q, ans) {
   const notHereBtn = document.getElementById("btn-not-here");
   if (notHereBtn) {
     notHereBtn.addEventListener("click", () => {
       state.page += 1;
+      state.showSecondPickNudge = false;
       soundEngine.play("tap");
       render();
     });
   }
 
-  const prevPageBtn = document.getElementById("btn-prev-page");
-  if (prevPageBtn) {
-    prevPageBtn.addEventListener("click", () => {
-      state.page = Math.max(0, state.page - 1);
+  const customBtn = document.getElementById("btn-something-else");
+  if (customBtn) {
+    customBtn.addEventListener("click", () => {
+      soundEngine.play("tap");
+      openCustomModal("Something else?", q.probe ? `Ideas: ${q.probe}` : "Type your favorite.");
+    });
+  }
+
+  const nudgeMore = document.getElementById("btn-nudge-more");
+  if (nudgeMore) {
+    nudgeMore.addEventListener("click", () => {
+      state.showSecondPickNudge = false;
+      if (hasMore) state.page += 1;
       soundEngine.play("tap");
       render();
     });
   }
 
-  [document.getElementById("btn-something-else"), document.getElementById("btn-quick-custom")]
-    .filter(Boolean)
-    .forEach((btn) => {
-      btn.addEventListener("click", () => {
-        soundEngine.play("tap");
-        openCustomModal("What would you like to add?", q.probe ? `Ideas: ${q.probe}` : "Type a word or two.");
-      });
+  const nudgeCont = document.getElementById("btn-nudge-continue");
+  if (nudgeCont) {
+    nudgeCont.addEventListener("click", () => {
+      state.showSecondPickNudge = false;
+      soundEngine.play("tap");
+      goToNextQuestion();
     });
-
-  dom.stage.querySelectorAll("[data-unpick-id]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const id = btn.dataset.unpickId;
-      ans.selectedIds = ans.selectedIds.filter((x) => x !== id);
-      ans.status = ans.selectedIds.length || ans.customItems.length ? "answered" : "unanswered";
-      render();
-    });
-  });
-
-  dom.stage.querySelectorAll("[data-unpick-custom]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const cid = btn.dataset.unpickCustom;
-      ans.customItems = ans.customItems.filter((x) => x.id !== cid);
-      ans.status = ans.selectedIds.length || ans.customItems.length ? "answered" : "unanswered";
-      render();
-    });
-  });
+  }
 }
 
-// ---- Phase 4: P-01 Visual Showdown (이상형 월드컵 / Piku Tournament) ----
+// ---- Phase 4: P-01 Visual Showdown (이상형 월드컵 / Piku) ----
 function selectDiverseSeeds(candidates, maxCount = 8) {
   if (candidates.length <= maxCount) return [...candidates];
   const bySection = new Map();
@@ -1167,6 +1004,7 @@ function selectDiverseSeeds(candidates, maxCount = 8) {
 
 function startShowdown() {
   state.phase = "showdown";
+  state.showSecondPickNudge = false;
   const all = collectAllShortlistCandidates();
   const sd = state.showdown;
   sd.allCandidates = all;
@@ -1205,14 +1043,11 @@ function renderShowdown() {
   if (sd.mode === "empty") {
     dom.stage.innerHTML = `
       <section class="welcome-card">
-        <span class="showdown-round-pill">Final Question · P-01</span>
+        <span class="showdown-round-pill">Final Question</span>
         <h1 class="question-title">${escapeHtml(PROTOCOL_META.p01Text)}</h1>
-        <div class="endpoint-row" style="width:100%;max-width:560px;">
-          <input id="p01-empty-input" class="modal-input" type="text" placeholder="e.g., Apple Pie, Golden Retriever..." />
+        <div class="endpoint-row" style="width:100%;max-width:540px;">
+          <input id="p01-empty-input" class="modal-input" type="text" placeholder="Type a puzzle idea..." />
           <button id="btn-p01-empty-add" class="nav-btn nav-btn-primary" type="button">Add</button>
-        </div>
-        <div class="selected-strip">
-          ${sd.finalTop.map((c) => `<span class="picked-chip">★ ${escapeHtml(c.label)}</span>`).join("")}
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px;">
           <button id="btn-sd-back-q" class="nav-btn nav-btn-secondary" type="button">← Back</button>
@@ -1225,41 +1060,36 @@ function renderShowdown() {
       if (!val) return;
       sd.finalTop.push(buildCustomItemRecord({ id: `p01_${Date.now()}`, label: val }, { id: "P-01", sectionNum: 3, sfx: "victory" }));
       soundEngine.play("showdown_pick");
+      showToast(`Added "${val}"`);
       render();
     });
     document.getElementById("btn-sd-back-q").addEventListener("click", () => {
       state.phase = "question";
       state.questionIndex = getQuestionList().length - 1;
+      state.page = 0;
       render();
     });
-    document.getElementById("btn-sd-finish-now").addEventListener("click", () => completeInterview());
+    document.getElementById("btn-sd-finish-now").addEventListener("click", completeInterview);
     return;
   }
 
   if (sd.mode === "direct") {
     const candidates = sd.allCandidates;
-    const perPage = 4;
+    const perPage = 3;
     const totalPages = Math.max(1, Math.ceil(candidates.length / perPage));
     const page = Math.min(state.page, totalPages - 1);
     const slice = candidates.slice(page * perPage, page * perPage + perPage);
+    const hasMore = page < totalPages - 1;
 
     dom.stage.innerHTML = `
       <section class="card-screen">
         <div class="showdown-header">
-          <span class="showdown-round-pill">Final Question · P-01</span>
+          <span class="showdown-round-pill">Final Question</span>
           <h1 class="question-title">${escapeHtml(PROTOCOL_META.p01Text)}</h1>
-          ${
-            totalPages > 1
-              ? `<div class="crumb-bar">
-                   ${page > 0 ? `<button type="button" class="crumb-back-btn" id="btn-direct-prev">← Previous</button>` : ""}
-                   <span class="crumb-tag">${page + 1} of ${totalPages}</span>
-                   ${page < totalPages - 1 ? `<button type="button" class="crumb-back-btn" id="btn-direct-next">More →</button>` : ""}
-                 </div>`
-              : ""
-          }
+          <span class="pick-cue-pill ${sd.directPickedIds.length >= 2 ? "is-complete" : ""}">${sd.directPickedIds.length} of 3 selected</span>
         </div>
 
-        <div class="choice-grid ${slice.length === 3 ? "is-three" : ""}">
+        <div class="choice-grid ${!hasMore && slice.length === 3 ? "is-three" : ""}">
           ${slice
             .map((c) => {
               const rankIdx = sd.directPickedIds.indexOf(c.id);
@@ -1268,15 +1098,19 @@ function renderShowdown() {
                 <button type="button" class="visual-card ${selected ? "is-selected" : ""}" data-direct-id="${escapeHtml(c.id)}">
                   ${c.embedUrl ? `<span class="btn-spin-3d" role="button" tabindex="0" data-sd-spin="${escapeHtml(c.id)}">3D ↻</span>` : ""}
                   ${selected ? `<span class="visual-card-badge">#${rankIdx + 1}</span>` : ""}
-                  ${
-                    c.image
-                      ? `<div class="visual-card-media"><img src="${escapeHtml(c.image)}" onerror="this.src='${escapeHtml(c.fallbackImage || "")}'" alt="${escapeHtml(c.label)}" /></div>`
-                      : `<div class="action-circle" style="background:var(--avocado);color:#fff;">★</div>`
-                  }
-                  <div class="visual-card-title">${escapeHtml(c.label)}</div>
+                  ${renderItemVisual(c, c.label)}
+                  ${c.kind === "banner" && !c.image ? "" : `<div class="visual-card-title">${escapeHtml(c.label)}</div>`}
                 </button>`;
             })
             .join("")}
+          ${
+            hasMore
+              ? `<button type="button" class="visual-card visual-card-action" id="btn-direct-next">
+                   <div class="action-circle" aria-hidden="true">→</div>
+                   <div class="visual-card-title">More choices</div>
+                 </button>`
+              : ""
+          }
         </div>
 
         <div class="under-grid-bar" style="margin-top:10px;">
@@ -1306,21 +1140,25 @@ function renderShowdown() {
           sd.directPickedIds.push(id);
           soundEngine.play("showdown_pick");
         } else {
-          showToast("Tap a chosen item to unpick it first (up to 3).");
+          showToast("Tap a chosen pick to swap (max 3).");
         }
         render();
       });
     });
 
-    const pBtn = document.getElementById("btn-direct-prev");
-    if (pBtn) pBtn.addEventListener("click", () => { state.page = Math.max(0, state.page - 1); render(); });
     const nBtn = document.getElementById("btn-direct-next");
     if (nBtn) nBtn.addEventListener("click", () => { state.page += 1; render(); });
 
     document.getElementById("btn-sd-back-q").addEventListener("click", () => {
-      state.phase = "question";
-      state.questionIndex = getQuestionList().length - 1;
-      render();
+      if (state.page > 0) {
+        state.page -= 1;
+        render();
+      } else {
+        state.phase = "question";
+        state.questionIndex = getQuestionList().length - 1;
+        state.page = 0;
+        render();
+      }
     });
 
     document.getElementById("btn-sd-confirm").addEventListener("click", () => {
@@ -1332,7 +1170,7 @@ function renderShowdown() {
     return;
   }
 
-  // Bracket Piku Showdown (2 big cards head-to-head!)
+  // Head-to-head 2-card Piku Showdown
   const left = sd.currentRound[sd.pairIndex];
   const right = sd.currentRound[sd.pairIndex + 1];
 
@@ -1348,14 +1186,14 @@ function renderShowdown() {
 
   const isFinal = sd.currentRound.length === 2;
   const roundLabel = isFinal
-    ? "Final Match · Pick Your #1 Puzzle!"
-    : `Match ${sd.matchesPlayed + 1} of ${sd.totalMatchesEstimate} · Round ${sd.roundNumber}`;
+    ? "Final Match · #1 Puzzle!"
+    : `Match ${sd.matchesPlayed + 1} of ${sd.totalMatchesEstimate}`;
 
   dom.stage.innerHTML = `
     <section class="card-screen">
       <div class="showdown-header">
         <span class="showdown-round-pill">${escapeHtml(roundLabel)}</span>
-        <h1 class="question-title">Which one would you rather turn into a 3D puzzle?</h1>
+        <h1 class="question-title">Which one would you rather build as a 3D puzzle?</h1>
       </div>
 
       <div class="showdown-arena">
@@ -1374,8 +1212,7 @@ function renderShowdown() {
     el.addEventListener("click", (e) => {
       e.preventDefault();
       e.stopPropagation();
-      const target = el.dataset.sdSpinSide === "left" ? left : right;
-      open3DPreviewModal(target, null);
+      open3DPreviewModal(el.dataset.sdSpinSide === "left" ? left : right, null);
     });
   });
 
@@ -1417,7 +1254,7 @@ function renderShowdown() {
         } else {
           render();
         }
-      }, 340);
+      }, 320);
     });
   });
 
@@ -1434,12 +1271,8 @@ function renderShowdownCard(itemObj, side) {
   return `
     <button type="button" class="visual-card showdown-card" data-sd-side="${side}">
       ${itemObj.embedUrl ? `<span class="btn-spin-3d" role="button" tabindex="0" data-sd-spin-side="${side}">3D ↻</span>` : ""}
-      ${
-        itemObj.image
-          ? `<div class="visual-card-media"><img src="${escapeHtml(itemObj.image)}" onerror="this.src='${escapeHtml(itemObj.fallbackImage || "")}'" alt="${escapeHtml(itemObj.label)}" /></div>`
-          : `<div class="action-circle" style="width:110px;height:110px;font-size:44px;background:var(--avocado);color:#fff;">★</div>`
-      }
-      <div class="visual-card-title">${escapeHtml(itemObj.label)}</div>
+      ${renderItemVisual(itemObj, itemObj.label)}
+      ${itemObj.kind === "banner" && !itemObj.image ? "" : `<div class="visual-card-title">${escapeHtml(itemObj.label)}</div>`}
     </button>
   `;
 }
@@ -1461,7 +1294,6 @@ function advanceBracketRound() {
     completeInterview();
     return;
   }
-
   sd.currentRound = [...sd.nextRound];
   sd.nextRound = [];
   sd.pairIndex = 0;
@@ -1469,7 +1301,7 @@ function advanceBracketRound() {
   render();
 }
 
-// ---- Phase 5: Build Rich Metadata Payload, Sync to Sheets & Render Finish Screen ----
+// ---- Phase 5: Rich Metadata Payload, Sync & Finish Screen ----
 function joinUnique(arr, sep = "; ") {
   return [...new Set(arr.filter(Boolean))].join(sep);
 }
@@ -1490,8 +1322,8 @@ function buildFinalPayload() {
 
     for (const id of ans.selectedIds) {
       if (ITEMS[id]) {
-        const override = q.itemLabelsOverride && q.itemLabelsOverride[id];
-        selectedLabels.push(override ? override.label : ITEMS[id].label);
+        const overrideLabel = q.itemLabelsOverride && q.itemLabelsOverride[id];
+        selectedLabels.push(overrideLabel || ITEMS[id].label);
         assetObjects.push(ITEMS[id]);
       } else if (q.options) {
         const opt = q.options.find((o) => o.id === id);
@@ -1507,7 +1339,6 @@ function buildFinalPayload() {
     const hasContent = selectedLabels.length > 0 || customText.length > 0 || probeText.length > 0;
     const status = ans.status === "skipped" ? "skipped" : hasContent ? "answered" : "not_answered";
 
-    // Auto-extract visual attributes from BOTH custom answers and interviewer probe notes!
     const noteAttrs = extractVisualAttributes(`${customText} ${probeText}`);
     const allAttrs = [
       ...assetObjects.flatMap((a) => (a.meta && a.meta.visual_attributes) || []),
@@ -1528,12 +1359,11 @@ function buildFinalPayload() {
       section_title: q.sectionTitle,
       question_text: q.text,
       status,
-      category_path: ans.categoryPath.join(" > "),
+      category_path: `pages_viewed:${ans.pagesViewed || 1}`,
       selected_ids: ans.selectedIds.join("; "),
       selected_labels: selectedLabels.join("; "),
       custom_answer: customText,
       probe_notes: probeText,
-      // Automated structured metadata taxonomy
       meta_domain: joinUnique(assetObjects.map((a) => a.meta && a.meta.domain)),
       meta_category: joinUnique(assetObjects.map((a) => a.meta && a.meta.category)),
       meta_subcategory: joinUnique(assetObjects.map((a) => a.meta && a.meta.subcategory)),
@@ -1541,7 +1371,6 @@ function buildFinalPayload() {
       meta_keywords: joinUnique(assetObjects.flatMap((a) => (a.meta && a.meta.keywords) || []).slice(0, 12), ", "),
       meta_attributes: joinUnique(allAttrs, ", "),
       puzzle_complexity: joinUnique(assetObjects.map((a) => a.meta && a.meta.puzzle_complexity)),
-      // 3D asset metadata
       asset_status: assetStatus,
       best_platform: joinUnique(assetObjects.map((a) => a.bestPlatform), " | "),
       asset_uid: joinUnique(assetObjects.map((a) => a.assetUid), " | "),
@@ -1614,11 +1443,11 @@ function buildFinalPayload() {
       answered_count: responses.filter((r) => r.status === "answered").length,
       skipped_count: responses.filter((r) => r.status === "skipped").length,
       top_1_label: top[0] ? top[0].label : "",
-      top_1_source: top[0] ? top[0].assetUrl : "",
+      top_1_source: top[0] ? (top[0].assetUrl || top[0].bestPlatform) : "",
       top_2_label: top[1] ? top[1].label : "",
-      top_2_source: top[1] ? top[1].assetUrl : "",
+      top_2_source: top[1] ? (top[1].assetUrl || top[1].bestPlatform) : "",
       top_3_label: top[2] ? top[2].label : "",
-      top_3_source: top[2] ? top[2].assetUrl : ""
+      top_3_source: top[2] ? (top[2].assetUrl || top[2].bestPlatform) : ""
     },
     responses,
     showdown: state.showdown.history.map((h) => ({
@@ -1653,7 +1482,7 @@ function renderFinishSyncBanner() {
     el.textContent = `✓ Saved to Google Sheets (${state.mode === "practice" ? "Practice tabs" : "Study tabs"})!`;
   } else if (st.pendingCount > 0) {
     el.className = "status-pill is-warn";
-    el.textContent = `Saved locally (${st.pendingCount} waiting for internet). Will auto-sync when online.`;
+    el.textContent = `Saved locally (${st.pendingCount} waiting for internet).`;
   } else {
     el.className = "status-pill is-err";
     el.textContent = `Could not sync (${st.lastError}). Download Excel CSV below.`;
@@ -1673,29 +1502,31 @@ function renderFinish() {
           <div class="podium-card" style="position:relative;">
             ${item.embedUrl ? `<button type="button" class="btn-spin-3d" data-finish-spin="${i}">3D ↻</button>` : ""}
             <span class="podium-rank">#${i + 1} Puzzle Choice</span>
-            ${
-              item.image
-                ? `<img src="${escapeHtml(item.image)}" onerror="this.src='${escapeHtml(item.fallbackImage || "")}'" alt="${escapeHtml(item.label)}" />`
-                : `<div class="action-circle" style="width:120px;height:120px;font-size:48px;background:var(--avocado);color:#fff;">★</div>`
-            }
-            <div class="podium-name">${escapeHtml(item.label)}</div>
+            ${renderItemVisual(item, item.label)}
+            ${item.kind === "banner" && !item.image ? "" : `<div class="podium-name">${escapeHtml(item.label)}</div>`}
           </div>`
         )
         .join("")
-    : `<p class="question-hint">Session complete! Thank you for sharing your preferences.</p>`;
+    : `<p class="question-hint">Thank you for sharing your favorites!</p>`;
 
   const orderedItems = (top.length ? top : allLiked).concat(allLiked.filter((a) => !top.some((t) => t.id === a.id)));
   const handoffRows = orderedItems
     .map((obj, idx) => {
       const rankTag = idx < top.length ? `<strong>Top #${idx + 1}</strong>` : escapeHtml(obj.fromQuestion || "Liked");
-      const badgeLabel = obj.status === "verified_3d" ? "Downloadable 3D" : "Nano Banana Fallback";
+      const badgeLabel =
+        obj.status === "verified_3d"
+          ? "Downloadable 3D"
+          : obj.status === "banner_plaque"
+          ? "3D Reading Banner"
+          : "Nano Banana / Banner";
+      const badgeClass = obj.status === "banner_plaque" ? "verified_3d" : obj.status;
       const m = obj.meta || {};
       return `
         <tr>
           <td>${rankTag}</td>
           <td>
             <strong>${escapeHtml(obj.label)}</strong><br />
-            <span class="source-badge ${obj.status}">${badgeLabel}</span>
+            <span class="source-badge ${badgeClass}">${badgeLabel}</span>
             <div class="meta-pill-row">
               ${m.domain ? `<span class="meta-pill">${escapeHtml(m.domain)}</span>` : ""}
               ${m.object_type ? `<span class="meta-pill">${escapeHtml(m.object_type)}</span>` : ""}
@@ -1724,7 +1555,7 @@ function renderFinish() {
     <section class="card-screen">
       <div class="welcome-card" style="max-width:880px;">
         <h1 class="welcome-title">Thank you!</h1>
-        <p class="welcome-lead">Here are the favorite objects we will prepare for your 3D VR puzzles.</p>
+        <p class="welcome-lead">Here are the puzzles we will prepare for you.</p>
         <div class="podium-grid">${podiumHtml}</div>
       </div>
 
@@ -1736,7 +1567,7 @@ function renderFinish() {
           </div>
         </div>
 
-        <div id="finish-sync-status" class="status-pill is-warn">Checking sync status...</div>
+        <div id="finish-sync-status" class="status-pill is-warn">Checking sync...</div>
 
         <div class="handoff-actions">
           <button id="btn-dl-csv" class="nav-btn nav-btn-avocado" type="button">⬇ Download Excel CSV</button>
@@ -1749,14 +1580,14 @@ function renderFinish() {
           handoffRows
             ? `
           <details open style="margin-top:6px;">
-            <summary style="font-weight:700;cursor:pointer;color:var(--walnut);">Categorized Metadata &amp; Downloadable 3D Model Links</summary>
+            <summary style="font-weight:700;cursor:pointer;color:var(--walnut);">Categorized Metadata &amp; 3D Model / Banner Handoff</summary>
             <div style="overflow-x:auto;margin-top:10px;">
               <table class="handoff-table">
                 <thead>
                   <tr>
                     <th>Priority</th>
                     <th>Object &amp; Metadata</th>
-                    <th>3D Model Sources</th>
+                    <th>3D Model / Plaque Source</th>
                     <th>Fallback Prompt</th>
                   </tr>
                 </thead>
@@ -1781,35 +1612,22 @@ function renderFinish() {
 
   document.getElementById("btn-dl-csv").addEventListener("click", () => {
     downloadExcelCsv(state.finalPayload);
-    showToast("Downloaded Excel-ready CSV!");
+    showToast("Downloaded Excel CSV!");
   });
-
   document.getElementById("btn-dl-json").addEventListener("click", () => {
     downloadSessionJson(state.finalPayload);
-    showToast("Downloaded JSON backup!");
+    showToast("Downloaded JSON!");
   });
-
   document.getElementById("btn-retry-sync").addEventListener("click", async () => {
-    if (!getEndpoint()) {
-      showToast("Set a Google Apps Script URL on Setup first.");
-      return;
-    }
     await syncClient.flush();
     renderFinishSyncBanner();
   });
-
   document.getElementById("btn-new-session").addEventListener("click", resetForNextParticipant);
 
   dom.stage.querySelectorAll("[data-copy-prompt]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const prompt = btn.dataset.copyPrompt;
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(prompt).then(
-          () => showToast("Copied Nano Banana prompt!"),
-          () => showToast("Prompt included in CSV.")
-        );
-      } else {
-        showToast("Prompt included in CSV.");
+        navigator.clipboard.writeText(btn.dataset.copyPrompt).then(() => showToast("Copied prompt!"), () => showToast("Prompt in CSV."));
       }
     });
   });
@@ -1827,37 +1645,24 @@ function resetForNextParticipant() {
   state.endClock = "";
   state.breaksTaken = 0;
   state.questionIndex = 0;
-  state.activeCategoryId = null;
   state.page = 0;
+  state.showSecondPickNudge = false;
   state.answers = {};
   state.finalPayload = null;
   render();
 }
 
-// ---- Main Render Dispatcher ----
 function render() {
   updateChrome();
   switch (state.phase) {
-    case "setup":
-      renderSetup();
-      break;
-    case "welcome":
-      renderWelcome();
-      break;
-    case "question":
-      renderQuestion();
-      break;
-    case "showdown":
-      renderShowdown();
-      break;
-    case "finish":
-      renderFinish();
-      break;
+    case "setup": renderSetup(); break;
+    case "welcome": renderWelcome(); break;
+    case "question": renderQuestion(); break;
+    case "showdown": renderShowdown(); break;
+    case "finish": renderFinish(); break;
   }
   window.scrollTo({ top: 0, behavior: "smooth" });
-  if (!dom.interviewerDrawer.hidden) {
-    syncDrawerContent();
-  }
+  if (!dom.interviewerDrawer.hidden) syncDrawerContent();
 }
 
 // ---- Global Event Wiring ----
@@ -1889,14 +1694,10 @@ dom.viewer3dModal.addEventListener("click", (e) => {
   if (e.target === dom.viewer3dModal) close3DPreviewModal();
 });
 
+// ONE single unmistakable ← Back button!
 dom.btnBack.addEventListener("click", () => {
   soundEngine.play("tap");
-  if (state.activeCategoryId) {
-    state.activeCategoryId = null;
-    state.page = 0;
-    render();
-    return;
-  }
+  state.showSecondPickNudge = false;
   if (state.page > 0) {
     state.page -= 1;
     render();
@@ -1904,7 +1705,6 @@ dom.btnBack.addEventListener("click", () => {
   }
   if (state.questionIndex > 0) {
     state.questionIndex -= 1;
-    state.activeCategoryId = null;
     state.page = 0;
     render();
   } else {
@@ -1914,12 +1714,11 @@ dom.btnBack.addEventListener("click", () => {
 });
 
 dom.btnSkip.addEventListener("click", () => {
+  state.showSecondPickNudge = false;
   const q = getCurrentQuestion();
   if (q) {
     const ans = ensureAnswer(q.id);
-    if (!ans.selectedIds.length && !ans.customItems.length) {
-      ans.status = "skipped";
-    }
+    if (!ans.selectedIds.length && !ans.customItems.length) ans.status = "skipped";
   }
   soundEngine.play("tap");
   goToNextQuestion();
@@ -1929,10 +1728,19 @@ dom.btnNext.addEventListener("click", () => {
   const q = getCurrentQuestion();
   if (q) {
     const ans = ensureAnswer(q.id);
-    if (ans.status === "unanswered" && (ans.selectedIds.length || ans.customItems.length || ans.probeNotes.trim())) {
+    const totalPicks = ans.selectedIds.length + ans.customItems.length;
+    if (ans.status === "unanswered" && (totalPicks > 0 || ans.probeNotes.trim())) {
       ans.status = "answered";
     }
+    // Dual feedback: if multi-pick question has exactly 1 pick, gently invite 1 more once before advancing!
+    if ((q.targetPicks || 1) >= 2 && totalPicks === 1 && !state.showSecondPickNudge) {
+      state.showSecondPickNudge = true;
+      soundEngine.play("tap");
+      render();
+      return;
+    }
   }
+  state.showSecondPickNudge = false;
   soundEngine.play("tap");
   goToNextQuestion();
 });
@@ -1941,17 +1749,16 @@ function goToNextQuestion() {
   const list = getQuestionList();
   if (state.questionIndex < list.length - 1) {
     state.questionIndex += 1;
-    state.activeCategoryId = null;
     state.page = 0;
+    state.showSecondPickNudge = false;
     render();
   } else {
-    state.activeCategoryId = null;
     state.page = 0;
+    state.showSecondPickNudge = false;
     startShowdown();
   }
 }
 
-// Interviewer Drawer Wiring
 dom.btnInterviewerToggle.addEventListener("click", () => {
   if (dom.interviewerDrawer.hidden) openDrawer();
   else closeDrawer();
@@ -1963,9 +1770,7 @@ dom.drawerNotes.addEventListener("input", () => {
   if (!q) return;
   const ans = ensureAnswer(q.id);
   ans.probeNotes = dom.drawerNotes.value;
-  if (ans.probeNotes.trim() && ans.status === "unanswered") {
-    ans.status = "answered";
-  }
+  if (ans.probeNotes.trim() && ans.status === "unanswered") ans.status = "answered";
 });
 
 dom.btnDrawerAddCustom.addEventListener("click", () => {
@@ -2004,8 +1809,8 @@ dom.drawerJumpGrid.addEventListener("click", (e) => {
   if (jumpBtn) {
     state.phase = "question";
     state.questionIndex = Number(jumpBtn.dataset.jumpIdx);
-    state.activeCategoryId = null;
     state.page = 0;
+    state.showSecondPickNudge = false;
     closeDrawer();
     render();
     return;
@@ -2016,7 +1821,6 @@ dom.drawerJumpGrid.addEventListener("click", (e) => {
   }
 });
 
-// Custom Modal Wiring
 dom.btnCustomCancel.addEventListener("click", closeCustomModal);
 dom.btnCustomSave.addEventListener("click", () => {
   const val = dom.customModalInput.value.trim();
@@ -2032,7 +1836,6 @@ dom.customModalInput.addEventListener("keydown", (e) => {
   }
 });
 
-// ---- Boot ----
 initTextScale();
 updateSoundButton();
 render();

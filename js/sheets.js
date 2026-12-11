@@ -9,7 +9,7 @@
  */
 
 export const SCHEMA_VERSION = 1;
-export const APP_VERSION = "1.1.0";
+export const APP_VERSION = "2.0.0";
 
 // Deployed Google Apps Script Web App URL (bound to study Google Sheet)
 export const DEFAULT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxOqYIIAjsxo5xQuF6dczUr1LJqKq3Z8sM7Vl4i-IPiBXQnH7pGBRlkuZ0Xq8iC8o1DnQ/exec";
