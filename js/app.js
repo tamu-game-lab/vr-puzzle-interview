@@ -888,7 +888,22 @@ function renderBackgroundQuestion(q, ans) {
       }
       ans.status = ans.selectedIds.length ? "answered" : "unanswered";
       soundEngine.play("tap");
-      render();
+      // Update background choice cards in place (no screen flash)
+      dom.stage.querySelectorAll("[data-bg-opt]").forEach((b) => {
+        const isSel = ans.selectedIds.includes(b.dataset.bgOpt);
+        b.classList.toggle("is-selected", isSel);
+        b.setAttribute("aria-pressed", String(isSel));
+        let badge = b.querySelector(".visual-card-badge");
+        if (isSel && !badge) {
+          badge = document.createElement("span");
+          badge.className = "visual-card-badge";
+          badge.textContent = "✓";
+          b.prepend(badge);
+        } else if (!isSel && badge) {
+          badge.remove();
+        }
+      });
+      updateChrome();
     });
   });
 
@@ -900,6 +915,70 @@ function renderBackgroundQuestion(q, ans) {
       render();
     });
   }
+}
+
+function updateQuestionSelectionInPlace(q, ans) {
+  const targetPicks = q.targetPicks || 1;
+  const pickCount = ans.selectedIds.length + ans.customItems.length;
+
+  // Update visual cards in place — zero innerHTML rebuild, zero image flicker!
+  dom.stage.querySelectorAll("[data-item-id]").forEach((btn) => {
+    const id = btn.dataset.itemId;
+    const pickPos = ans.selectedIds.indexOf(id);
+    const selected = pickPos >= 0;
+    btn.classList.toggle("is-selected", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+    let badge = btn.querySelector(".visual-card-badge");
+    if (selected) {
+      const badgeText = targetPicks >= 2 ? `✓ #${pickPos + 1}` : "✓";
+      if (!badge) {
+        badge = document.createElement("span");
+        badge.className = "visual-card-badge";
+        btn.prepend(badge);
+      }
+      badge.textContent = badgeText;
+    } else if (badge) {
+      badge.remove();
+    }
+  });
+
+  // Update Pick 1-or-2 cue pill in place
+  const header = dom.stage.querySelector(".question-header");
+  if (header) {
+    let cue = header.querySelector(".pick-cue-pill");
+    if (targetPicks >= 2) {
+      const cueText =
+        pickCount === 0
+          ? "Pick 1 or 2"
+          : pickCount === 1
+          ? "1 picked · pick 1 more or tap Next"
+          : `${pickCount} picked ✓`;
+      if (!cue) {
+        cue = document.createElement("span");
+        cue.className = "pick-cue-pill";
+        header.appendChild(cue);
+      }
+      cue.textContent = cueText;
+      cue.classList.toggle("is-complete", pickCount >= 2);
+    } else if (pickCount > 0) {
+      if (!cue) {
+        cue = document.createElement("span");
+        cue.className = "pick-cue-pill is-complete";
+        header.appendChild(cue);
+      }
+      cue.textContent = `${pickCount} picked ✓`;
+      cue.classList.add("is-complete");
+    } else if (cue) {
+      cue.remove();
+    }
+  }
+
+  // Dismiss inline nudge bar if present
+  const nudge = dom.stage.querySelector(".nudge-bar");
+  if (nudge) nudge.remove();
+
+  // Update bottom footer button state in place
+  updateChrome();
 }
 
 function toggleItemPick(q, ans, id) {
@@ -914,7 +993,7 @@ function toggleItemPick(q, ans, id) {
   }
   ans.status = ans.selectedIds.length || ans.customItems.length ? "answered" : "unanswered";
   state.showSecondPickNudge = false;
-  render();
+  updateQuestionSelectionInPlace(q, ans);
   if (!dom.interviewerDrawer.hidden) syncDrawerContent();
 }
 
@@ -1142,7 +1221,28 @@ function renderShowdown() {
         } else {
           showToast("Tap a chosen pick to swap (max 3).");
         }
-        render();
+        // Update P-01 direct selection cards in place (no screen flash)
+        dom.stage.querySelectorAll("[data-direct-id]").forEach((b) => {
+          const rIdx = sd.directPickedIds.indexOf(b.dataset.directId);
+          const isSel = rIdx >= 0;
+          b.classList.toggle("is-selected", isSel);
+          let badge = b.querySelector(".visual-card-badge");
+          if (isSel) {
+            if (!badge) {
+              badge = document.createElement("span");
+              badge.className = "visual-card-badge";
+              b.prepend(badge);
+            }
+            badge.textContent = `#${rIdx + 1}`;
+          } else if (badge) {
+            badge.remove();
+          }
+        });
+        const cue = dom.stage.querySelector(".pick-cue-pill");
+        if (cue) {
+          cue.textContent = `${sd.directPickedIds.length} of 3 selected`;
+          cue.classList.toggle("is-complete", sd.directPickedIds.length >= 2);
+        }
       });
     });
 
