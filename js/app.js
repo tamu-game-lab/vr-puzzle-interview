@@ -166,10 +166,9 @@ const syncClient = new SheetsSyncClient((status) => {
 });
 state.syncStatus = syncClient.getStatus();
 
+// Co-viewed visual questions are always strictly Q1–Q18 (Pre-Content B-01–B-03 is logged in one fast list on Setup)
 function getQuestionList() {
-  return state.includeBackground
-    ? [...BACKGROUND_QUESTIONS, ...PREFERENCE_QUESTIONS]
-    : [...PREFERENCE_QUESTIONS];
+  return [...PREFERENCE_QUESTIONS];
 }
 
 function getCurrentQuestion() {
@@ -555,7 +554,39 @@ function updateChrome() {
   }
 }
 
-// ---- Phase 1: Condensed Setup Screen with Top-Right "+ Pre-Content" Pitch Toggle ----
+function buildPreContentChecklistHtml() {
+  if (!state.includeBackground) return "";
+  const rowsHtml = BACKGROUND_QUESTIONS.map((q) => {
+    const ans = ensureAnswer(q.id);
+    const pillsHtml = (q.options || [])
+      .map((opt) => {
+        const sel = ans.selectedIds.includes(opt.id);
+        return `<button type="button" class="quick-pill ${sel ? "is-selected" : ""}" data-pre-q="${escapeHtml(q.id)}" data-pre-kind="${escapeHtml(q.kind)}" data-pre-opt="${escapeHtml(opt.id)}" aria-pressed="${sel}">${escapeHtml(opt.label)}</button>`;
+      })
+      .join("");
+    const extraInput =
+      q.id === "B-03"
+        ? `<input id="pre-b03-note" class="precontent-note-input" type="text" placeholder="Other puzzle types / notes..." value="${escapeHtml(ans.probeNotes || "")}" />`
+        : "";
+    return `
+      <div class="precontent-item">
+        <div class="precontent-q"><span>${escapeHtml(q.id)}</span>${escapeHtml(q.text)}</div>
+        <div class="quick-pills">${pillsHtml}</div>
+        ${extraInput}
+      </div>`;
+  }).join("");
+
+  return `
+    <div class="precontent-list field-full" aria-label="Investigator pre-content log">
+      <div class="precontent-list-head">
+        <span>Pre-Content Quick Log (Investigator Only)</span>
+        <span>Logged to Sheets</span>
+      </div>
+      ${rowsHtml}
+    </div>`;
+}
+
+// ---- Phase 1: Condensed Setup Screen with Top-Right "+ Pre-Content" Quick List ----
 function renderSetup() {
   const currentEndpoint = getEndpoint();
   const pendingCount = syncClient.pending().length;
@@ -564,7 +595,7 @@ function renderSetup() {
     <section class="setup-shell" aria-label="Interviewer setup">
       <div class="setup-top-row">
         <span class="field-help" style="font-weight:700;">Interviewer Setup</span>
-        <button id="btn-precontent-toggle" type="button" class="precontent-pill ${state.includeBackground ? "is-on" : ""}" aria-pressed="${state.includeBackground}" title="Include B-01–B-03 background questions before A1">
+        <button id="btn-precontent-toggle" type="button" class="precontent-pill ${state.includeBackground ? "is-on" : ""}" aria-pressed="${state.includeBackground}" title="Show one-page B-01–B-03 quick checklist">
           ${state.includeBackground ? "✓ Pre-Content (B-01–B-03)" : "+ Pre-Content"}
         </button>
       </div>
@@ -602,6 +633,8 @@ function renderSetup() {
           <div class="check-card-title">Consent &amp; eligibility confirmed (Form S)</div>
         </label>
 
+        ${buildPreContentChecklistHtml()}
+
         ${
           pendingCount > 0
             ? `<div class="status-pill is-warn field-full">${pendingCount} offline session(s) queued. <button id="btn-flush-queue" class="mini-btn" type="button" style="margin-left:8px;min-height:32px;">Sync</button></div>`
@@ -629,12 +662,61 @@ function renderSetup() {
     </section>
   `;
 
+  // Preserve typed setup fields if toggling + Pre-Content mid-entry
+  function captureSetupDraft() {
+    const pidEl = document.getElementById("f-pid");
+    const dateEl = document.getElementById("f-date");
+    const initEl = document.getElementById("f-initials");
+    const modeEl = document.getElementById("f-mode");
+    const consEl = document.getElementById("f-consent");
+    if (pidEl) state.participantId = pidEl.value.trim();
+    if (dateEl && dateEl.value) state.interviewDate = dateEl.value;
+    if (initEl) state.interviewerInitials = initEl.value.trim().toUpperCase();
+    if (modeEl) state.mode = modeEl.value;
+    if (consEl) state.consentConfirmed = consEl.checked;
+  }
+
   document.getElementById("btn-precontent-toggle").addEventListener("click", () => {
+    captureSetupDraft();
     state.includeBackground = !state.includeBackground;
     soundEngine.play("tap");
-    showToast(state.includeBackground ? "Pre-Content (B-01–B-03) included" : "Preference Interview only (A1 + P-01)");
     renderSetup();
   });
+
+  // Fast 1-tap in-place pill selection for B-01, B-02, B-03 (zero flash!)
+  dom.stage.querySelectorAll("[data-pre-q]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const qId = btn.dataset.preQ;
+      const kind = btn.dataset.preKind;
+      const optId = btn.dataset.preOpt;
+      const ans = ensureAnswer(qId);
+
+      if (kind === "choice_single") {
+        ans.selectedIds = ans.selectedIds[0] === optId ? [] : [optId];
+      } else {
+        const idx = ans.selectedIds.indexOf(optId);
+        if (idx >= 0) ans.selectedIds.splice(idx, 1);
+        else ans.selectedIds.push(optId);
+      }
+      ans.status = ans.selectedIds.length || (ans.probeNotes || "").trim() ? "answered" : "unanswered";
+      soundEngine.play("tap");
+
+      dom.stage.querySelectorAll(`[data-pre-q="${qId}"]`).forEach((b) => {
+        const sel = ans.selectedIds.includes(b.dataset.preOpt);
+        b.classList.toggle("is-selected", sel);
+        b.setAttribute("aria-pressed", String(sel));
+      });
+    });
+  });
+
+  const b03Note = document.getElementById("pre-b03-note");
+  if (b03Note) {
+    b03Note.addEventListener("input", () => {
+      const ans = ensureAnswer("B-03");
+      ans.probeNotes = b03Note.value;
+      ans.status = ans.selectedIds.length || ans.probeNotes.trim() ? "answered" : "unanswered";
+    });
+  }
 
   const form = document.getElementById("setup-form");
   const statusEl = document.getElementById("endpoint-status");
@@ -1414,7 +1496,10 @@ function buildFinalPayload() {
   const durationMin = Math.max(0.1, Math.round(((endDate.getTime() - startMs) / 60000) * 10) / 10);
 
   const top = state.showdown.finalTop || [];
-  const list = getQuestionList();
+  // Include logged B-01–B-03 rows in Sheets/CSV export whenever Pre-Content was enabled!
+  const list = state.includeBackground
+    ? [...BACKGROUND_QUESTIONS, ...PREFERENCE_QUESTIONS]
+    : [...PREFERENCE_QUESTIONS];
   const responses = list.map((q) => {
     const ans = ensureAnswer(q.id);
     const selectedLabels = [];
