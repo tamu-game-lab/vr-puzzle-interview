@@ -990,6 +990,11 @@ select:focus-visible {
   background: #F7F0E2;
 }
 
+.podium-card .btn-spin-3d {
+  top: 64px;
+  left: 26px;
+}
+
 .podium-name {
   font-size: 1.25rem;
   font-weight: 700;
